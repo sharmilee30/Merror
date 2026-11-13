@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outfit O'Clock — MERROR</title>
+<meta name="description" content="Occasion-based looks, a 7-day style guide, a capsule wardrobe and seasonal styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/merror.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<header class="phead" style="--bg:url(../img/story-third-piece.jpg)"><div class="wrap">
+  <p class="eyebrow red kicker">02 — Everyday Dressing</p>
+  <h1 class="display">Outfit <em>O'Clock</em></h1>
+  <p class="lede">What to wear, whenever. Looks for every occasion, a week of outfits and a wardrobe that works harder.</p>
+</div></header>
+<nav class="subnav" aria-label="Sections"><div class="wrap">
+  <a href="#occasions"><b>A</b>Occasion Looks</a><a href="#blueprints"><b>B</b>Blueprints</a><a href="#week"><b>C</b>7-Day Rhythm</a><a href="#capsule"><b>D</b>Capsule Cupboard</a><a href="#seasons"><b>E</b>Seasonal Styling</a>
+</div></nav>
+
+<section class="sec" id="occasions"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">A</p><h2 class="h1 mt1">Occasion-based <span class="it">looks</span></h2></div></div>
+  <div class="chips rv" id="o-chips"></div>
+  <div class="mt3" id="o-view"></div>
+</div></section>
+
+<section class="sec cream" id="blueprints"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">B</p><h2 class="h1 mt1">Climate <span class="it">Blueprints</span></h2></div><p class="lede" style="max-width:42ch">Outfit formulas built for Indian weather, transit and campus life.</p></div>
+  <div class="chips rv" id="bp-chips"></div>
+  <div class="mt3" id="bp-view"></div>
+</div></section>
+
+<section class="sec dark" id="week"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow kicker" style="color:var(--beige)">C</p><h2 class="h1 mt1">The 7-Day <span class="it">Rhythm</span></h2></div><p class="lede" style="max-width:38ch">A week of outfits. Choose your day.</p></div>
+  <div class="wk-tabs" id="wk-tabs" role="tablist"></div>
+  <div class="wk-panel" id="wk-panel"></div>
+</div></section>
+
+<section class="sec" id="capsule"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">D</p><h2 class="h1 mt1">Capsule <span class="it">Cupboard</span></h2></div><p class="lede" style="max-width:42ch">A few well-chosen pieces make a lot of outfits. Tap pieces to see what you can still build.</p></div>
+  <div class="cap-grid rv" id="cap-grid"></div>
+  <p class="cap-count" id="cap-count"></p>
+  <div class="combos" id="combos"></div>
+  <div class="mt3 rv"><p class="notice"><b style="font-weight:500">How to build one:</b> pick a palette of 3 to 4 colours, choose pieces that each work with at least three others, and invest in the shoes and outerwear first.</p></div>
+</div></section>
+
+<section class="sec cream" id="seasons"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">E</p><h2 class="h1 mt1">Seasonal <span class="it">Styling</span></h2></div></div>
+  <div class="chips rv" id="s-chips"></div>
+  <div class="season mt3" id="s-view"></div>
+</div></section>
+
+<div id="nlmount"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+M.ready(()=>{
+const D=MERROR;M.chrome('outfit-oclock.html');
+const qs=new URLSearchParams(location.search);
+
+/* A — occasions */
+let occ=D.occasions.find(o=>o.id===qs.get('occ'))||D.occasions[0],li=0;
+const oc=document.getElementById('o-chips'),ov=document.getElementById('o-view');
+const drawO=()=>{
+  oc.innerHTML=D.occasions.map(o=>`<button class="chip ${o.id===occ.id?'on':''}" data-id="${o.id}">${o.name}</button>`).join('');
+  const l=occ.looks[li];
+  ov.innerHTML=`<div class="looks fade"><div><div class="hov">${M.ph(l,'r45')}</div><div class="thumbs">${occ.looks.map((x,i)=>`<button class="${i===li?'on':''}" data-i="${i}" aria-label="Look ${i+1}">${M.ph(x,'r11')}</button>`).join('')}</div></div>
+   <div><p class="tag">${occ.name} · Look 0${li+1}</p><h3 class="h1" style="margin:.5rem 0 1rem">${l.title}</h3><p class="lede">${l.desc}</p>
+   <p class="eyebrow mt2" style="margin-top:2rem">The pieces</p><ul class="dots mt1">${l.pieces.map(p=>`<li>${p}</li>`).join('')}</ul>
+   <div class="tip"><b>Styling tip</b>${l.tip}</div>${M.shopList(l.shop)}</div></div>`;
+};
+oc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;occ=D.occasions.find(o=>o.id===b.dataset.id);li=0;drawO()};
+ov.onclick=e=>{const b=e.target.closest('.thumbs button');if(!b)return;li=+b.dataset.i;drawO()};
+drawO();
+
+/* B — blueprints */
+let bi=0;const bc=document.getElementById('bp-chips'),bv=document.getElementById('bp-view');
+const drawB=()=>{const b=D.blueprints[bi];
+ bc.innerHTML=D.blueprints.map((x,i)=>`<button class="chip ${i===bi?'on':''}" data-i="${i}">${x.name}</button>`).join('');
+ bv.innerHTML=`<div class="feat flip fade"><div class="hov">${M.ph(b,'r45')}</div><div><h3 class="h1">${b.name}</h3><p class="h3 it" style="margin:.4rem 0 1.4rem">${b.sub}</p>
+  <p class="eyebrow red">The formula</p><ul class="dots mt1">${b.formula.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <p class="eyebrow red" style="margin-top:1.6rem">Fabrics to reach for</p><div class="chips mt1" style="margin-top:.6rem">${b.fabrics.map(x=>`<span class="chip on" style="cursor:default">${x}</span>`).join('')}</div>
+  <div class="tip"><b>Weather-proofing</b>${b.weather.join(' ')}</div>${M.shopList(b.shop,'Build it')}</div></div>`;};
+bc.onclick=e=>{const x=e.target.closest('.chip');if(!x)return;bi=+x.dataset.i;drawB()};drawB();
+
+/* C — week */
+let day=Math.min(6,Math.max(0,+qs.get('day')||0));
+const wt=document.getElementById('wk-tabs'),wp=document.getElementById('wk-panel');
+const drawW=()=>{
+  wt.innerHTML=D.week.map((w,i)=>`<button role="tab" aria-selected="${i===day}" class="${i===day?'on':''}" data-i="${i}"><span class="d">${w.d.slice(0,3)}</span><span class="t">${w.t}</span></button>`).join('');
+  const w=D.week[day];
+  wp.innerHTML=`<div class="fade"><div class="hov">${M.ph(w,'r45')}</div></div>
+  <div class="fade"><div class="wk-big">0${day+1}</div><p class="eyebrow" style="color:var(--beige);margin-top:-1.4rem">${w.d}</p><h3 class="h1" style="margin:.4rem 0">${w.t}</h3>
+   <dl><dt>The outfit</dt><dd>${w.combo}</dd><dt>Footwear</dt><dd>${w.foot}</dd><dt>Accessories</dt><dd>${w.acc}</dd><dt>Fabric</dt><dd>${w.fab}</dd><dt>Weather hack</dt><dd>${w.hack}</dd><dt>Styling tip</dt><dd class="it" style="font-family:var(--serif);font-size:1.4rem;line-height:1.25">${w.tip}</dd></dl>
+   <div class="mt2" style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn light" data-n="-1">← Previous</button><button class="btn light" data-n="1">Next →</button></div></div>`;
+};
+wt.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;drawW()};
+wp.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;day=(day+ +b.dataset.n+7)%7;drawW()};
+drawW();
+
+/* C — capsule */
+const sel=new Set(D.capPieces.map(p=>p.id));
+const cg=document.getElementById('cap-grid'),cc=document.getElementById('cap-count'),cb=document.getElementById('combos');
+const cats=[...new Set(D.capPieces.map(p=>p.cat))];
+cg.innerHTML=cats.map(c=>`<div class="cap-col"><h4>${c}</h4>${D.capPieces.filter(p=>p.cat===c).map(p=>`<button class="piece on" data-id="${p.id}" aria-pressed="true"><i style="background:${p.h}"></i>${p.n}</button>`).join('')}</div>`).join('');
+const nm=id=>D.capPieces.find(p=>p.id===id).n;
+const drawC=()=>{
+  const ok=D.capOutfits.filter(o=>o.p.every(x=>sel.has(x)));
+  cc.innerHTML=`<em>${sel.size}</em> pieces · <em>${ok.length}</em> outfits`;
+  cb.innerHTML=D.capOutfits.map((o,i)=>`<div class="combo ${o.p.every(x=>sel.has(x))?'':'off'}"><span class="n">0${i+1>9?i+1:i+1}</span><h4>${o.n}</h4><div class="pcs">${o.p.map(x=>`<span>${nm(x)}</span>`).join('')}</div><p class="small">${o.note}</p></div>`).join('');
+  cg.querySelectorAll('.piece').forEach(b=>{const on=sel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+};
+cg.onclick=e=>{const b=e.target.closest('.piece');if(!b)return;sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id);drawC()};
+drawC();
+
+/* D — seasons */
+let se=D.seasons[0];const sc=document.getElementById('s-chips'),sv=document.getElementById('s-view');
+const drawS=()=>{
+  sc.innerHTML=D.seasons.map(s=>`<button class="chip ${s.id===se.id?'on':''}" data-id="${s.id}">${s.name}</button>`).join('');
+  sv.innerHTML=`<div class="fade hov">${M.ph(se,'r45')}</div><div class="fade"><h3 class="h1">${se.name}</h3>
+   <div class="cols"><div><h5>Fabrics</h5><ul class="dots">${se.fab.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h5>Accessories</h5><ul class="dots">${se.acc.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <h5 class="mt2" style="font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cherry);margin-top:2rem;font-weight:500">Outfit ideas</h5><ul class="dots mt1">${se.ideas.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h5 style="font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cherry);margin-top:2rem;font-weight:500">Colour story</h5>${M.swatches(se.col)}</div>`;
+};
+sc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;se=D.seasons.find(s=>s.id===b.dataset.id);drawS()};
+drawS();
+
+document.getElementById('nlmount').outerHTML=M.newsletterBlock();M.newsletter();M.reveal();M.subnav();
+if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),60);
+});
+</script>
+</body>
+</html>
