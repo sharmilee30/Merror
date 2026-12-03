@@ -2,10 +2,17 @@
 
 Static multi-page site (no build step). Fonts load from Google Fonts.
 
-## Run
-```bash
-python3 -m http.server 5173   # then open http://localhost:5173
-```
+## Preview on your own laptop (before going live)
+- Mac: double-click `start.command`, or run `python3 server.py`
+- Windows: run `python server.py` in the Merror folder
+- Then open http://localhost:5173. Edits show on refresh; nothing goes live until you push.
+- Google Analytics ignores local previews, so testing never pollutes the data.
+
+## Team workflow
+- Small, safe change: Pull → edit → preview locally → Commit to main → Push. Live in ~1 minute.
+- Change the group should review first: in GitHub Desktop create a new branch, commit, Push, then
+  "Create Pull Request". Netlify posts a Deploy Preview link on the pull request (a private test copy
+  of the site). When everyone is happy, Merge the pull request and it goes live.
 
 ## Structure
 - `index.html`, `whats-poppin.html`, `outfit-oclock.html`, `style-me-up.html`

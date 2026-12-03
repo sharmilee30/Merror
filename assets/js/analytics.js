@@ -5,6 +5,9 @@ window.MERROR_GA_ID = 'G-0HKJPXQK9E';
 (function () {
   var id = window.MERROR_GA_ID;
   window.track = function () {};                 // no-op until GA is configured
+  // Only count real visitors on the live site, never local or preview tests.
+  var LIVE_HOSTS = ['merror.netlify.app'];       // add your custom domain here later, e.g. 'merror.in'
+  if (LIVE_HOSTS.indexOf(location.hostname) === -1) return;
   if (!id || id.indexOf('G-') !== 0) return;
   var s = document.createElement('script');
   s.async = true;
