@@ -1,6 +1,6 @@
 /* Google Analytics 4 for MERROR.
    Paste your Measurement ID below (it looks like G-ABC123XYZ). Leave it empty to turn tracking off. */
-window.MERROR_GA_ID = '';
+window.MERROR_GA_ID = 'G-0HKJPXQK9E';
 
 (function () {
   var id = window.MERROR_GA_ID;
