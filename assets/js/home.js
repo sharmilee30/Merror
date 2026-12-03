@@ -17,7 +17,7 @@ const drawM=()=>{
    <div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem"><a class="btn light" href="outfit-oclock.html?occ=${m.occ.id}#occasions">See this look →</a><a class="link" href="style-me-up.html#quiz" style="color:var(--ivory)">Find your full style</a></div></div>`;
   mm.innerHTML=`<div class="fade mood-photo">${M.ph(m.l,'r45')}<span class="mood-tag">${m.n}</span></div>`;
 };
-mc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mi=+b.dataset.i;drawM()};
+mc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mi=+b.dataset.i;drawM();track('mood_select',{mood:moods[mi].n})};
 drawM();
 
 document.getElementById('dayrow').innerHTML=D.week.map((w,i)=>`<a href="outfit-oclock.html?day=${i}#week"><div class="d">${w.d.slice(0,3)}</div><div class="t">${w.t}</div></a>`).join('');

@@ -22,6 +22,7 @@ function drawResult(){
   scores={};ans.forEach((a,i)=>{const s=D.quiz[i].opts[a].s;for(const k in s)scores[k]=(scores[k]||0)+s[k]});
   const r=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
   const S=D.S[r[0][0]],second=r[1]&&r[1][1]>=r[0][1]*.6?D.S[r[1][0]]:null;
+  track('quiz_complete',{style:S.name});
   qb.innerHTML=`<div class="res fade"><div><p class="eyebrow" style="color:var(--beige)">Your style identity</p><h2 style="margin-top:.8rem">${S.name}</h2><p class="h3 it" style="margin-top:1rem">${S.tag}</p>
    ${second?`<div class="blend"><span>With a touch of ${second.name}</span></div>`:''}
    <p class="lede" style="margin-top:1.4rem">${S.desc}</p>
@@ -64,6 +65,7 @@ function render(t,o,resp){
 async function send(text){
   const t=type||guess(text||'');
   if(!t&&!window.MERROR_CONFIG?.aiEndpoint){botSay(`<span class="who">Merror Stylist · Demo</span>Tell me what the item is. Tap a type below (e.g. Jeans, Blazer, Dress) or type it, and I'll style it.`);return}
+  track('stylist_message',{item:t||'unknown',occasion:occ||'any',photo:!!img});
   const me=document.createElement('div');me.className='msg me';
   me.innerHTML=(img?`<img src="${img.url}" alt="Your upload">`:'')+`<div>${M.esc(text||('Style my '+D.stylist[t].label.toLowerCase()))}${occ?`<br><small style="opacity:.7">Occasion: ${occs.find(o=>o[0]===occ)[1]}</small>`:''}</div>`;
   msgs.appendChild(me);
@@ -99,7 +101,7 @@ function analyse(url){
       let hue=0;if(mx!==mn){const dl=mx-mn;hue=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;hue=(hue*60+360)%360}
       und=hue>=27?'warm':hue<=16?'cool':'neutral';depth=l<.33?'deeper':l<.6?'medium':'lighter';
     }catch(e){und='neutral';depth=''}
-    selSw=0;drawP(url);
+    selSw=0;drawP(url);track('palette_upload',{undertone:und});
   };
   im.src=url;
 }
