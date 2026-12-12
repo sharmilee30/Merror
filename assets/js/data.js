@@ -309,7 +309,7 @@ const index=[
  {t:'Capsule Cupboard',k:'Wardrobe',u:'outfit-oclock.html#capsule',x:'capsule wardrobe essentials mix and match'},
  {t:'Find Your Style Quiz',k:'Style Me Up',u:'style-me-up.html#quiz',x:'quiz style personality minimalist old money streetwear coquette'},
  {t:'AI Styling Bot (demo)',k:'Style Me Up',u:'style-me-up.html#stylist',x:'upload clothes outfit ideas jeans shirt blazer'},
- {t:'Personal Colour Analysis & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
+ {t:'UnderTone Decode & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'undertone decode personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
 ];
 window.MERROR={RET,P,shop,trends,launches,celebs,blueprints,buzz,stories,occasions,week,capPieces,capOutfits,seasons,S,quiz,stylist,occNote,palettes,index};
 })();

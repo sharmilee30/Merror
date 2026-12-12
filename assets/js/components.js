@@ -51,7 +51,7 @@ M.chrome=function(active,home){
    <div class="ftr-top"><div><img class="logo" src="assets/img/brand/merror-logo-light.png" alt="MERROR — your personal styling platform"><p style="max-width:34ch;color:rgba(248,243,234,.7);margin-top:1rem">ME is the focus. RROR is the journey: Recognise. Reflect. Own. Reveal.</p><h5 style="margin-top:1.8rem">Follow MERROR</h5>${M.socialHTML()}</div>
     <div><h5>Explore</h5><ul>${nav.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}</ul></div>
     <div><h5>Inside</h5><ul><li><a href="whats-poppin.html#trend-radar">Trend Radar</a></li><li><a href="outfit-oclock.html#week">7-Day Style Guide</a></li><li><a href="outfit-oclock.html#capsule">Capsule Cupboard</a></li><li><a href="style-me-up.html#quiz">Style Quiz</a></li></ul></div>
-    <div><h5>Studio</h5><ul><li><a href="style-me-up.html#stylist">AI Stylist (demo)</a></li><li><a href="style-me-up.html#palette">Colour Palette</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div></div>
+    <div><h5>Studio</h5><ul><li><a href="style-me-up.html#stylist">AI Stylist (demo)</a></li><li><a href="style-me-up.html#palette">UnderTone Decode</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div></div>
    <div class="ftr-bot"><span>© <span id="yr"></span> MERROR · Your personal styling platform</span><span>Shopping links open external retailers</span></div></div></footer>`;
   document.getElementById('yr').textContent=new Date().getFullYear();
   const hdr=document.getElementById('hdr');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Style Me Up — MERROR</title>
-<meta name="description" content="Find your style with a visual quiz, an AI styling bot demo and a personal colour palette.">
+<meta name="description" content="UnderTone Decode colour analysis, an AI styling bot demo and a visual style quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/merror.css">
@@ -19,12 +19,19 @@
   <p class="lede">Three tools to help you recognise, reflect on and own your style. Your photos stay in your browser.</p>
 </div></header>
 <nav class="subnav" aria-label="Sections"><div class="wrap">
-  <a href="#quiz"><b>i</b>Find Your Style</a><a href="#stylist"><b>ii</b>AI Styling Bot</a><a href="#palette"><b>iii</b>Colour Palette</a>
+  <a href="#palette"><b>i</b>UnderTone Decode</a><a href="#stylist"><b>ii</b>AI Styling Bot</a><a href="#quiz"><b>iii</b>Find Your Style</a>
 </div></nav>
 
-<section class="sec studio-wrap" id="quiz"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow kicker" style="color:var(--beige)">i</p><h2 class="h1 mt1">Find your <span class="it">style</span></h2></div><p class="lede" style="max-width:40ch">Seven visual questions. One style identity.</p></div>
-  <div class="qbox" id="qbox"></div>
+<section class="sec cream" id="palette"><div class="wrap">
+  <div class="shead rv">
+    <div>
+      <p class="eyebrow red kicker">i</p>
+      <h2 class="h1 mt1">UnderTone <span class="it">Decode</span></h2>
+      <p class="sub-lede">Five questions. A virtual fabric try-on. A personalised reveal of the colours and makeup shades that complement you.</p>
+    </div>
+    <span class="demo-badge">100% On-Device</span>
+  </div>
+  <div id="pca-app" class="pca-shell rv"></div>
 </div></section>
 
 <section class="sec" id="stylist"><div class="wrap">
@@ -51,16 +58,9 @@
   </div>
 </div></section>
 
-<section class="sec cream" id="palette"><div class="wrap">
-  <div class="shead rv">
-    <div>
-      <p class="eyebrow red kicker">iii</p>
-      <h2 class="h1 mt1">Personal Colour <span class="it">Analysis</span></h2>
-      <p class="sub-lede">Five undertone questions, a live virtual fabric try-on in your browser, and your tailored colour &amp; makeup reveal.</p>
-    </div>
-    <span class="demo-badge">100% On-Device</span>
-  </div>
-  <div id="pca-app" class="pca-shell rv"></div>
+<section class="sec studio-wrap" id="quiz"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow kicker" style="color:var(--beige)">iii</p><h2 class="h1 mt1">Find your <span class="it">style</span></h2></div><p class="lede" style="max-width:40ch">Seven visual questions. One style identity.</p></div>
+  <div class="qbox" id="qbox"></div>
 </div></section>
 
 <div id="nlmount"></div>
