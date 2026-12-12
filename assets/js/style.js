@@ -86,48 +86,7 @@ async function send(text){
 }
 $('cform').onsubmit=e=>{e.preventDefault();send($('ctext').value.trim())};
 
-/* ---------- iii. PALETTE ---------- */
-let und=null,selSw=0,depth='';
-const pr=$('pres'),pdrop=$('pdrop'),pf=$('pfile');
-function analyse(url){
-  const im=new Image();
-  im.onload=()=>{
-    try{
-      const c=document.createElement('canvas'),w=64,h=Math.round(64*im.height/im.width)||64;c.width=w;c.height=h;
-      const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
-      const d=x.getImageData(Math.round(w*.3),Math.round(h*.25),Math.round(w*.4),Math.round(h*.4)).data;
-      let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
-      r/=n;g/=n;b/=n;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/510;
-      let hue=0;if(mx!==mn){const dl=mx-mn;hue=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;hue=(hue*60+360)%360}
-      und=hue>=27?'warm':hue<=16?'cool':'neutral';depth=l<.33?'deeper':l<.6?'medium':'lighter';
-    }catch(e){und='neutral';depth=''}
-    selSw=0;drawP(url);track('palette_upload',{undertone:und});
-  };
-  im.src=url;
-}
-pf.onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))analyse(URL.createObjectURL(f))};
-['dragover','dragenter'].forEach(ev=>pdrop.addEventListener(ev,e=>{e.preventDefault();pdrop.classList.add('over')}));
-['dragleave','drop'].forEach(ev=>pdrop.addEventListener(ev,e=>{e.preventDefault();pdrop.classList.remove('over')}));
-pdrop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))analyse(URL.createObjectURL(f))});
-let photoUrl=null;
-function drawP(url){
-  if(url){photoUrl=url;$('pphoto').innerHTML=`<div class="pal-photo"><img src="${url}" alt="Your uploaded photo"></div><label class="link mt2" style="margin-top:1rem;cursor:pointer">Use a different photo<input type="file" id="pfile2" accept="image/*" class="sr"></label>`;$('pfile2').onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))analyse(URL.createObjectURL(f))}}
-  const P=D.palettes[und||'warm'],sw=P.best[selSw];
-  const others=[P.best[(selSw+3)%8],P.best[(selSw+5)%8],P.best[(selSw+1)%8]];
-  pr.innerHTML=`<div class="fade"><p class="eyebrow red">${photoUrl?'Illustrative result · not a professional analysis':'Explore a palette'}</p>
-   <h3 class="h1" style="margin:.5rem 0">${P.name}</h3>${photoUrl&&depth?`<p class="small">Average tone in your photo reads as <b style="font-weight:500">${depth}</b>. Results vary with lighting.</p>`:''}
-   <p class="lede" style="margin-top:.6rem">${P.desc}</p>
-   <div class="under" role="group" aria-label="Undertone">${['warm','neutral','cool'].map(u=>`<button data-u="${u}" class="${(und||'warm')===u?'on':''}">${u}</button>`).join('')}</div>
-   <p class="eyebrow mt2" style="margin-top:2rem">Your best colours: tap one</p>
-   <div class="pal-sw mt1">${P.best.map((c,i)=>`<button data-i="${i}" class="${i===selSw?'on':''}" style="background:${c[1]}"><span>${c[0]}</span></button>`).join('')}</div>
-   <div class="mt3" style="margin-top:2.4rem"><p class="eyebrow red">Wearing ${sw[0]}</p>
-    <div class="pairs">${others.map(o=>`<div><div class="strip"><i style="background:${sw[1]}"></i><i style="background:${o[1]}"></i></div><h4>${sw[0]} + ${o[0]}</h4></div>`).join('')}</div></div>
-   <div class="mt3" style="margin-top:2rem"><p class="eyebrow red">Complementary combinations</p><div class="pairs">${P.combos.map(c=>`<div><div class="strip">${c[1].map(h=>`<i style="background:${h}"></i>`).join('')}</div><h4>${c[0]}</h4></div>`).join('')}</div></div>
-   <div class="g12 mt3" style="margin-top:2rem;align-items:start"><div class="c6"><p class="eyebrow red">Outfit inspiration</p><ul class="dots mt1">${P.outfits.map(o=>`<li>${o}</li>`).join('')}<li>${sw[0]} top with neutral trousers and white sneakers</li></ul></div>
-    <div class="c6"><p class="eyebrow red">Go easy on</p><div class="strip" style="margin-top:.6rem">${P.avoid.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join('')}</div><p class="small">${P.avoid.map(c=>c[0]).join(', ')}</p></div></div></div>`;
-}
-pr.onclick=e=>{const u=e.target.closest('[data-u]'),s=e.target.closest('.pal-sw button');if(u){und=u.dataset.u;selSw=0;drawP()}if(s){selSw=+s.dataset.i;drawP()}};
-drawP();
+/* ---------- iii. PALETTE (handled by colour-analysis.js) ---------- */
 
 $('nlmount').outerHTML=M.newsletterBlock();M.newsletter();M.reveal();M.subnav();
 if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),60);

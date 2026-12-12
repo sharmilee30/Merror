@@ -302,18 +302,14 @@ const palettes={
 
 // Search index (built from the sections above)
 const index=[
- ...trends.map(t=>({t:t.title,k:'Trend Radar',u:'whats-poppin.html#trend-radar',x:t.vibe+' '+t.ctx+' '+t.style})),
- ...launches.map(t=>({t:t.brand+': '+t.title,k:'Brand drop · '+t.cat,u:'whats-poppin.html#launches',x:t.critique})),
- ...celebs.map(t=>({t:t.name+': '+t.occasion+' ('+t.muse+')',k:'Style breakdown',u:'whats-poppin.html#celeb',x:t.tag+' '+t.note})),
- ...blueprints.map(t=>({t:t.name,k:'Blueprint',u:'outfit-oclock.html#blueprints',x:t.sub+' '+t.fabrics.join(' ')})),
- ...buzz.map(t=>({t:t.title,k:'Fashion Buzz · '+t.src,u:'whats-poppin.html#buzz',x:t.d})),
+ {t:'Trend Radar (Live)',k:"What's Poppin'",u:'whats-poppin.html#trend-radar',x:'live women fashion trends indian style silhouettes ethnic sustainable'},
+ {t:'Fashion Buzz (Live)',k:"What's Poppin'",u:'whats-poppin.html#buzz',x:'live women fashion industry news brands designers runways campaigns'},
  ...occasions.map(o=>({t:o.name,k:'Occasion',u:'outfit-oclock.html#occasions',x:o.blurb+' '+o.looks.map(l=>l.title+' '+l.desc).join(' ')})),
  ...week.map(w=>({t:w.d+': '+w.t,k:'7-Day Guide',u:'outfit-oclock.html#week',x:w.combo})),
- ...seasons.map(s=>({t:s.name+' styling',k:'Seasonal',u:'outfit-oclock.html#seasons',x:s.fab.join(' ')+s.ideas.join(' ')})),
  {t:'Capsule Cupboard',k:'Wardrobe',u:'outfit-oclock.html#capsule',x:'capsule wardrobe essentials mix and match'},
  {t:'Find Your Style Quiz',k:'Style Me Up',u:'style-me-up.html#quiz',x:'quiz style personality minimalist old money streetwear coquette'},
  {t:'AI Styling Bot (demo)',k:'Style Me Up',u:'style-me-up.html#stylist',x:'upload clothes outfit ideas jeans shirt blazer'},
- {t:'Personal Colour Palette',k:'Style Me Up',u:'style-me-up.html#palette',x:'colour analysis undertone warm cool neutral swatches'}
+ {t:'UnderTone Decode & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'undertone decode personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
 ];
 window.MERROR={RET,P,shop,trends,launches,celebs,blueprints,buzz,stories,occasions,week,capPieces,capOutfits,seasons,S,quiz,stylist,occNote,palettes,index};
 })();

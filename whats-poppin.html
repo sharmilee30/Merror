@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What's Poppin' — MERROR</title>
-<meta name="description" content="Trend radar, latest launches, celebrity and influencer fashion, and fashion buzz.">
+<meta name="description" content="Trend radar and fashion buzz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/merror.css">
@@ -16,34 +16,20 @@
 <header class="phead" style="--bg:url(../img/celeb-redcarpet.jpg)"><div class="wrap">
   <p class="eyebrow red kicker">01 — Culture & Trends</p>
   <h1 class="display">What's <em>Poppin'</em></h1>
-  <p class="lede">Trends, launches, red-carpet moments and the chatter shaping what everyone's wearing next.</p>
+  <p class="lede">Trends and the chatter shaping what everyone's wearing next.</p>
 </div></header>
 <nav class="subnav" aria-label="Sections"><div class="wrap">
-  <a href="#trend-radar"><b>A</b>Trend Radar</a><a href="#launches"><b>B</b>Homegrown Drops</a><a href="#celeb"><b>C</b>Style Breakdowns</a><a href="#buzz"><b>D</b>Fashion Buzz</a>
+  <a href="#trend-radar"><b>A</b>Trend Radar</a><a href="#buzz"><b>B</b>Fashion Buzz</a>
 </div></nav>
 
 <section class="sec" id="trend-radar"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow red kicker">A</p><h2 class="h1 mt1">Trend <span class="it">Radar</span></h2></div><p class="lede" style="max-width:40ch">Four things Indian streets and campuses are wearing right now.</p></div>
-  <div class="tr-tabs" id="tr-tabs" role="tablist"></div>
-  <div id="tr-panel" class="mt3"></div>
+  <div class="shead rv"><div><p class="eyebrow red kicker">A</p><h2 class="h1 mt1">Trend <span class="it">Radar</span></h2></div><p class="lede" style="max-width:44ch">The styles everyone’s starting to notice.</p></div>
+  <div id="tr-live" aria-live="polite"></div>
 </div></section>
 
-<section class="sec cream" id="launches"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow red kicker">B</p><h2 class="h1 mt1">Homegrown <span class="it">Drops</span></h2></div>
-   <div class="chips" id="l-chips"></div></div>
-  <p class="small mb2">Hero pieces are what to look for; prices are indicative. Check each label's site for what is in stock now.</p>
-  <div id="l-list"></div>
-</div></section>
-
-<section class="sec dark" id="celeb"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow kicker" style="color:var(--beige)">C</p><h2 class="h1 mt1">Style <span class="it">Breakdowns</span></h2></div><p class="lede" style="max-width:44ch">Three looks inspired by Indian cultural figures. Take the formula, not the label.</p></div>
-  <p class="small mb2" style="color:rgba(248,243,234,.6)">Each look is our editorial reading of a public figure's style, not a record of one outfit. The models shown are not the people named.</p>
-  <div class="g12" id="c-grid" style="align-items:start"></div>
-</div></section>
-
-<section class="sec" id="buzz"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow red kicker">D</p><h2 class="h1 mt1">Fashion <span class="it">Buzz</span></h2></div></div>
-  <ul class="buzz" id="b-list"></ul>
+<section class="sec cream" id="buzz"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">B</p><h2 class="h1 mt1">Fashion <span class="it">Buzz</span></h2></div><p class="lede" style="max-width:42ch">The latest fashion industry news, brand moves and runway moments.</p></div>
+  <div id="bz-live" aria-live="polite"></div>
 </div></section>
 
 <div id="nlmount"></div>
@@ -51,31 +37,10 @@
 <div id="site-footer"></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/components.js"></script>
+<script src="assets/js/news-feed.js"></script>
 <script>
 M.ready(()=>{
-const D=MERROR;M.chrome('whats-poppin.html');
-let ti=0;const tt=document.getElementById('tr-tabs'),tp=document.getElementById('tr-panel');
-const drawT=()=>{const t=D.trends[ti];
- tt.innerHTML=D.trends.map((x,i)=>`<button role="tab" aria-selected="${i===ti}" class="${i===ti?'on':''}" data-i="${i}"><span class="num">0${i+1}</span><span>${x.vibe}</span></button>`).join('');
- tp.innerHTML=`<div class="feat fade"><div class="hov">${M.ph(t,'r45')}</div><div><p class="tag">${t.vibe}</p><h3 class="h1" style="margin:.5rem 0 .4rem">${t.title}</h3><p class="h3 it" style="margin-bottom:1.4rem">${t.sub}</p>
-  <p class="eyebrow red">Why it's trending</p><p style="margin:.4rem 0 1.4rem">${t.ctx}</p>
-  <p class="eyebrow red">How to style it</p><p style="margin:.4rem 0 1.4rem">${t.style}</p>
-  <p class="eyebrow red">Colour story</p>${M.swatches(t.col.map(c=>({n:c[0],h:c[1]})))}
-  ${M.shopList(t.picks,'Three picks')}</div></div>`;};
-tt.onclick=e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;drawT()};drawT();
-
-const cats=['All',...new Set(D.launches.map(l=>l.cat))];let lc='All';
-const lch=document.getElementById('l-chips'),lst=document.getElementById('l-list');
-const drawL=()=>{lch.innerHTML=cats.map(c=>`<button class="chip ${c===lc?'on':''}" data-f="${c}">${c}</button>`).join('');
- lst.innerHTML=D.launches.filter(l=>lc==='All'||l.cat===lc).map(l=>`<article class="launch fade"><div class="launch-img hov">${M.ph(l,'r45')}</div><div><span class="tag">${l.cat}</span><p class="brandn mt1">${l.brand}</p><h3 class="h1" style="margin:.5rem 0 .6rem">${l.title}</h3><p class="eyebrow">${l.price}</p><p class="lede" style="margin-top:1rem">${l.critique}</p>
-  <ul class="hero-pcs">${l.hero.map(h=>`<li><span>${h[0]}</span><b>${h[1]}</b></li>`).join('')}</ul>
-  <a class="link ext" href="${l.link}" target="_blank" rel="noopener noreferrer" style="margin-top:1.4rem">${l.cta}</a></div></article>`).join('')};
-lch.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;lc=b.dataset.f;drawL()};drawL();
-
-document.getElementById('c-grid').innerHTML=D.celebs.map((c,i)=>`<article class="c4 story hov rv">${M.ph(c,'r34')}<span class="tag">${c.occasion}</span><h3 class="h2">${c.name}</h3><p class="h3 it" style="color:var(--beige);margin-bottom:.4rem">${c.tag}</p><p class="small" style="color:rgba(248,243,234,.6);margin-bottom:.8rem">In the spirit of ${c.muse}</p>
- <ul class="dots dots-l">${c.breakdown.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tip dk"><b>Why it works</b>${c.note}</div>${M.shopList(c.alt,'Shop similar in India')}</article>`).join('');
-
-document.getElementById('b-list').innerHTML=D.buzz.map(b=>`<li class="rv"><span class="eyebrow red">${b.cat}</span><div><h3 class="h2">${b.title}</h3><p class="lede" style="margin-top:.5rem">${b.d}</p><p class="src">via <b>${M.esc(b.src)}</b> · ${b.date}</p><a class="link ext" style="margin-top:.8rem" href="${b.url}" target="_blank" rel="noopener noreferrer">Read at ${M.esc(b.src)}</a></div><span class="small">${b.date}</span></li>`).join('');
+M.chrome('whats-poppin.html');
 document.getElementById('nlmount').outerHTML=M.newsletterBlock();M.newsletter();M.reveal();M.subnav();
 });
 </script>
