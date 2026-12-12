@@ -72,6 +72,19 @@ M.chrome=function(active,home){
     out.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tg(sr,false)));
   };
   sq.oninput();
+  // Silently pre-warm What's Poppin' news & Trend Radar actress images during idle time on other pages
+  if(!document.getElementById('tr-live')&&/^https?:$/i.test(location.protocol)){
+    const runWarm=()=>{
+      try{
+        const c=JSON.parse(localStorage.getItem('merror_wp_live_news_v1')||'null');
+        const ic=JSON.parse(localStorage.getItem('merror_wp_actress_img_cache_v6')||'null');
+        if(c&&Array.isArray(c.raw)&&(Date.now()-(c.fetchedAt||0))<120000&&ic&&Object.keys(ic).length>=3)return;
+      }catch(e){}
+      const s=document.createElement('script');s.src='assets/js/news-feed.js';s.defer=true;document.body.appendChild(s);
+    };
+    const scheduleWarm=()=>('requestIdleCallback' in window?requestIdleCallback(runWarm,{timeout:2500}):setTimeout(runWarm,1500));
+    document.readyState==='complete'?scheduleWarm():window.addEventListener('load',scheduleWarm,{once:true});
+  }
 };
 M.reveal=function(root=document){
   const els=root.querySelectorAll('.rv:not(.in)');

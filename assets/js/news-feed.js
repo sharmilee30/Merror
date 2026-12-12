@@ -463,12 +463,12 @@
     }
   }
 
-  async function fetchFromSource(url) {
+  async function fetchFromSource(url, force = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 14000);
     try {
       const res = await fetch(url, {
-        cache: 'no-store',
+        cache: force ? 'no-store' : 'default',
         headers: { Accept: 'application/json' },
         signal: controller.signal
       });
@@ -481,19 +481,40 @@
     }
   }
 
-  async function fetchLiveDataset() {
-    try {
-      return await fetchFromSource(APPS_SCRIPT_URL);
-    } catch (directErr) {
-      // If direct browser fetch encounters CORS or network block on hosted site, fall back to Netlify Function proxy
-      return await fetchFromSource(PROXY_URL);
+  async function fetchLiveDataset(force = false) {
+    // Prefer same-origin Netlify proxy first on HTTP(S) to avoid Google Apps Script CORS/redirect delay
+    if (/^https?:$/i.test(window.location.protocol)) {
+      try {
+        const proxyTarget = force ? `${PROXY_URL}?fresh=1` : PROXY_URL;
+        return await fetchFromSource(proxyTarget, force);
+      } catch (proxyErr) {
+        return await fetchFromSource(APPS_SCRIPT_URL, true);
+      }
     }
+    return await fetchFromSource(APPS_SCRIPT_URL, true);
   }
 
   /* ---------- 6. UI STATE & RENDERERS ---------- */
   const trMount = document.getElementById('tr-live');
   const bzMount = document.getElementById('bz-live');
-  if (!trMount || !bzMount) return;
+  if (!trMount || !bzMount) {
+    // Silent headless warm-up when pre-loaded from other Merror pages
+    (async () => {
+      try {
+        const cached = readCache();
+        let raw = cached?.raw;
+        if (!cached || !Array.isArray(raw) || (Date.now() - cached.fetchedAt) >= SHORT_CACHE_MS) {
+          raw = await fetchLiveDataset(false);
+          writeCache(raw);
+        }
+        const trends = buildTrendRadar(processRawArticles(raw));
+        await resolveTrendArticleImages(trends, true);
+      } catch (e) {
+        // Silent no-op on offline/static preview
+      }
+    })();
+    return;
+  }
 
   const ui = {
     status: 'loading', // 'loading' | 'live' | 'cached' | 'error'
@@ -727,7 +748,7 @@
     });
   }
 
-  async function resolveTrendArticleImages(trends) {
+  async function resolveTrendArticleImages(trends, silent = false) {
     if (!trends.length) return;
     const now = Date.now();
     const imgCache = readImageCache();
@@ -741,26 +762,37 @@
 
     if (!neededTrends.length) {
       trends.forEach(t => { t.imagesResolved = true; });
-      renderTrendRadar();
+      if (!silent) renderTrendRadar();
       return;
     }
 
     try {
-      const res = await fetch(IMAGE_PROXY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          trends: neededTrends.map(t => ({
-            id: t.id,
-            title: t.title,
-            actresses: t.actresses,
-            queryTerms: t.queryTerms,
-            trendPattern: t.trendPattern,
-            preferWestern: t.preferWestern,
-            directArticles: t.directArticles
-          }))
-        })
-      });
+      const compactTrends = neededTrends.map(t => ({
+        id: t.id,
+        title: t.title,
+        actresses: (t.actresses || []).slice(0, 6).map(a => ({ name: a.name, isIndian: !!a.isIndian })),
+        queryTerms: t.queryTerms,
+        trendPattern: t.trendPattern,
+        preferWestern: t.preferWestern,
+        directArticles: (t.directArticles || []).slice(0, 4).map(d => ({
+          title: d.title,
+          link: d.link,
+          source: d.source,
+          pubTs: d.pubTs
+        }))
+      }));
+
+      // Use GET when payload fits cleanly in query string so browser & Netlify edge cache the response
+      const encoded = encodeURIComponent(JSON.stringify(compactTrends));
+      const getUrl = `${IMAGE_PROXY_URL}?trends=${encoded}`;
+      const res = getUrl.length <= 3800
+        ? await fetch(getUrl, { headers: { Accept: 'application/json' } })
+        : await fetch(IMAGE_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ trends: compactTrends })
+          });
+
       if (res.ok) {
         const payload = await res.json();
         const resolved = payload?.trends || {};
@@ -775,7 +807,7 @@
     } finally {
       populateTrendImageCandidates(trends, imgCache);
       trends.forEach(t => { t.imagesResolved = true; });
-      renderTrendRadar();
+      if (!silent) renderTrendRadar();
     }
   }
 
@@ -804,7 +836,7 @@
     ui.isRefreshing = true;
 
     try {
-      const raw = await fetchLiveDataset();
+      const raw = await fetchLiveDataset(force);
       writeCache(raw);
       if (retryTimer) {
         clearTimeout(retryTimer);
@@ -854,14 +886,14 @@
     renderFashionBuzz();
   });
 
-  // Boot: show recent cached snapshot immediately if available (for instant paint), then always fetch fresh from live endpoint
+  // Boot: paint recent snapshot immediately; skip redundant network hit if already warmed within 2 minutes
   const initialCache = readCache();
   if (initialCache && initialCache.raw.length) {
     applyDataset(initialCache.raw, 'cached', initialCache.fetchedAt);
   } else {
     renderAll();
   }
-  syncLiveNews(true);
+  syncLiveNews(false);
 
   // Periodic automatic refresh every 30 minutes while page remains open
   setInterval(() => {

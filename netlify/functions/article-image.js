@@ -291,16 +291,54 @@ function scoreArticleMatch(item, actressName, trendRe, preferWestern) {
   return score;
 }
 
-async function resolveBestForTrend(trend, usedUrls, usedActresses) {
+const TREND_MEM_TTL_MS = 30 * 60 * 1000;
+const trendMemCache = new Map();
+
+function trendSig(trend) {
+  const names = (Array.isArray(trend.actresses) ? trend.actresses : []).slice(0, 4).map(a => a.name).join('|');
+  return `${trend.id}::${names}`;
+}
+
+async function resolveCandidateArticle(cand, trendRe, preferWestern) {
+  try {
+    const { finalUrl, html } = await resolveGoogleNewsUrl(cand.link);
+    if (!html) return null;
+
+    const pageTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
+    const firstPart = cand.actress.toLowerCase().split(/\s+/)[0];
+    if (pageTitle && !pageTitle.toLowerCase().includes(firstPart) && !cand.title.toLowerCase().includes(firstPart)) {
+      return null;
+    }
+
+    const imgs = extractScoredImages(html, finalUrl, cand.actress, trendRe, preferWestern);
+    for (const img of imgs.slice(0, 3)) {
+      if (await verifyImageAccessible(img.url)) {
+        return {
+          imageUrl: img.url,
+          actress: cand.actress,
+          articleTitle: cand.title,
+          articleUrl: finalUrl,
+          source: cand.source || new URL(finalUrl).hostname.replace(/^www\./, ''),
+          score: cand.score || 0
+        };
+      }
+    }
+  } catch (e) {
+    // Ignore failed candidate
+  }
+  return null;
+}
+
+async function resolvePoolForTrend(trend) {
+  const sig = trendSig(trend);
+  const cached = trendMemCache.get(sig);
+  if (cached && (Date.now() - cached.ts) < TREND_MEM_TTL_MS) {
+    return cached.pool;
+  }
+
   const trendRe = trend.trendPattern ? new RegExp(`\\b(?:${trend.trendPattern})\\b`, 'i') : null;
   const preferWestern = trend.preferWestern !== false;
-  const actresses = Array.isArray(trend.actresses) ? trend.actresses : [];
-
-  // Build ordered queue of actress candidates (unused actresses first, Indian actresses prioritized)
-  const sortedActresses = [
-    ...actresses.filter(a => !usedActresses.has(a.name)),
-    ...actresses.filter(a => usedActresses.has(a.name))
-  ].slice(0, 6);
+  const sortedActresses = (Array.isArray(trend.actresses) ? trend.actresses : []).slice(0, 6);
 
   const candidates = [];
 
@@ -314,10 +352,9 @@ async function resolveBestForTrend(trend, usedUrls, usedActresses) {
     }
   }
 
-  // 2. Search Google News RSS for "<Actress> <Trend Query>" across top candidate actresses
-  const searchBatch = sortedActresses.slice(0, 6);
+  // 2. Search Google News RSS in parallel across top candidate actresses
   const rssResults = await Promise.allSettled(
-    searchBatch.map(async act => {
+    sortedActresses.map(async act => {
       const items = await searchActressTrendRss(act.name, trend.queryTerms || 'fashion look');
       return { act, items };
     })
@@ -334,58 +371,82 @@ async function resolveBestForTrend(trend, usedUrls, usedActresses) {
     }
   }
 
-  // Rank candidates cleanly, prioritizing unused actresses & highest relevance
-  candidates.sort((a, b) => {
-    const aUsed = usedActresses.has(a.actress) ? -6 : 0;
-    const bUsed = usedActresses.has(b.actress) ? -6 : 0;
-    return (b.score + bUsed) - (a.score + aUsed) || (b.pubTs - a.pubTs);
-  });
+  candidates.sort((a, b) => (b.score - a.score) || ((b.pubTs || 0) - (a.pubTs || 0)));
 
-  // Deduplicate candidate links
+  // Order distinct actresses first so a single parallel wave yields variety across cards
   const seenLinks = new Set();
-  const uniqueCandidates = candidates.filter(c => {
-    if (seenLinks.has(c.link)) return false;
+  const primaryByActress = [];
+  const backups = [];
+  const seenActressPick = new Set();
+
+  for (const c of candidates) {
+    if (seenLinks.has(c.link)) continue;
     seenLinks.add(c.link);
-    return true;
-  }).slice(0, 10);
-
-  const verified = [];
-  for (const cand of uniqueCandidates) {
-    if (verified.length >= 2) break;
-    try {
-      const { finalUrl, html } = await resolveGoogleNewsUrl(cand.link);
-      if (!html) continue;
-
-      // Confirm publisher HTML title/description is still about the actress (not a redirect to homepage)
-      const pageTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
-      const firstPart = cand.actress.toLowerCase().split(/\s+/)[0];
-      if (pageTitle && !pageTitle.toLowerCase().includes(firstPart) && !cand.title.toLowerCase().includes(firstPart)) {
-        continue;
-      }
-
-      const imgs = extractScoredImages(html, finalUrl, cand.actress, trendRe, preferWestern);
-      for (const img of imgs.slice(0, 3)) {
-        if (usedUrls.has(img.url)) continue;
-        const ok = await verifyImageAccessible(img.url);
-        if (ok) {
-          usedUrls.add(img.url);
-          if (verified.length === 0) usedActresses.add(cand.actress);
-          verified.push({
-            imageUrl: img.url,
-            actress: cand.actress,
-            articleTitle: cand.title,
-            articleUrl: finalUrl,
-            source: cand.source || new URL(finalUrl).hostname.replace(/^www\./, '')
-          });
-          break;
-        }
-      }
-    } catch (e) {
-      // Try next candidate article
+    if (!seenActressPick.has(c.actress)) {
+      seenActressPick.add(c.actress);
+      primaryByActress.push(c);
+    } else {
+      backups.push(c);
     }
   }
 
-  return verified;
+  const ordered = [...primaryByActress, ...backups].slice(0, 9);
+  const pool = [];
+
+  // Wave 1: Top 4 distinct-actress articles concurrently
+  const wave1 = await Promise.allSettled(
+    ordered.slice(0, 4).map(c => resolveCandidateArticle(c, trendRe, preferWestern))
+  );
+  for (const r of wave1) {
+    if (r.status === 'fulfilled' && r.value) pool.push(r.value);
+  }
+
+  // Wave 2 only if needed (< 2 distinct actresses resolved)
+  const distinctResolved = new Set(pool.map(p => p.actress)).size;
+  if (distinctResolved < 2 && ordered.length > 4) {
+    const wave2 = await Promise.allSettled(
+      ordered.slice(4, 9).map(c => resolveCandidateArticle(c, trendRe, preferWestern))
+    );
+    for (const r of wave2) {
+      if (r.status === 'fulfilled' && r.value) pool.push(r.value);
+    }
+  }
+
+  trendMemCache.set(sig, { pool, ts: Date.now() });
+  return pool;
+}
+
+function assignUniqueTrendResults(trends, pools) {
+  const usedUrls = new Set();
+  const usedActresses = new Set();
+  const trendResults = {};
+
+  trends.forEach((trend, i) => {
+    const pool = pools[i] || [];
+    const selected = [];
+
+    // Pass 1: pick best unused actress + unused image
+    const fresh = pool.find(c => !usedUrls.has(c.imageUrl) && !usedActresses.has(c.actress));
+    if (fresh) {
+      selected.push(fresh);
+      usedUrls.add(fresh.imageUrl);
+      usedActresses.add(fresh.actress);
+    }
+
+    // Pass 2: add up to 2 fallback candidates (unused URLs)
+    for (const c of pool) {
+      if (selected.length >= 2) break;
+      if (usedUrls.has(c.imageUrl)) continue;
+      if (selected.some(s => s.imageUrl === c.imageUrl)) continue;
+      selected.push(c);
+      usedUrls.add(c.imageUrl);
+      if (selected.length === 1) usedActresses.add(c.actress);
+    }
+
+    trendResults[trend.id] = { candidates: selected };
+  });
+
+  return trendResults;
 }
 
 exports.handler = async function (event) {
@@ -404,6 +465,8 @@ exports.handler = async function (event) {
   try {
     if (event.httpMethod === 'POST' && event.body) {
       body = JSON.parse(event.body);
+    } else if (event.queryStringParameters?.trends) {
+      body = { trends: JSON.parse(event.queryStringParameters.trends) };
     } else if (event.queryStringParameters?.links) {
       body = { links: JSON.parse(event.queryStringParameters.links) };
     }
@@ -411,22 +474,15 @@ exports.handler = async function (event) {
     return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid request payload' }) };
   }
 
-  // Mode A: Actress + Trend sourcing for Trend Radar cards
+  // Mode A: Parallel Actress + Trend sourcing for Trend Radar cards
   if (Array.isArray(body.trends)) {
-    const usedUrls = new Set();
-    const usedActresses = new Set();
-    const trendResults = {};
-
-    for (const trend of body.trends.slice(0, 3)) {
-      if (!trend || !trend.id) continue;
-      trendResults[trend.id] = {
-        candidates: await resolveBestForTrend(trend, usedUrls, usedActresses)
-      };
-    }
+    const targetTrends = body.trends.filter(t => t && t.id).slice(0, 3);
+    const pools = await Promise.all(targetTrends.map(t => resolvePoolForTrend(t)));
+    const trendResults = assignUniqueTrendResults(targetTrends, pools);
 
     return {
       statusCode: 200,
-      headers: { ...cors, 'Cache-Control': 'public, max-age=1800' },
+      headers: { ...cors, 'Cache-Control': 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=3600' },
       body: JSON.stringify({ trends: trendResults })
     };
   }
