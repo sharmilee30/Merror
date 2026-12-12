@@ -307,8 +307,6 @@ const index=[
  ...occasions.map(o=>({t:o.name,k:'Occasion',u:'outfit-oclock.html#occasions',x:o.blurb+' '+o.looks.map(l=>l.title+' '+l.desc).join(' ')})),
  ...week.map(w=>({t:w.d+': '+w.t,k:'7-Day Guide',u:'outfit-oclock.html#week',x:w.combo})),
  {t:'Capsule Cupboard',k:'Wardrobe',u:'outfit-oclock.html#capsule',x:'capsule wardrobe essentials mix and match'},
- {t:'Find Your Style Quiz',k:'Style Me Up',u:'style-me-up.html#quiz',x:'quiz style personality minimalist old money streetwear coquette'},
- {t:'AI Styling Bot (demo)',k:'Style Me Up',u:'style-me-up.html#stylist',x:'upload clothes outfit ideas jeans shirt blazer'},
  {t:'UnderTone Decode & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'undertone decode personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
 ];
 window.MERROR={RET,P,shop,trends,launches,celebs,blueprints,buzz,stories,occasions,week,capPieces,capOutfits,seasons,S,quiz,stylist,occNote,palettes,index};

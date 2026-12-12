@@ -14,7 +14,7 @@ const drawM=()=>{
   mc.innerHTML=moods.map((x,i)=>`<button class="chip ${i===mi?'on':''}" data-i="${i}">${x.n}</button>`).join('');
   mt.innerHTML=`<div class="fade"><p class="tag">${m.occ.name}</p><h3 class="h2" style="margin:.4rem 0 .6rem">${m.l.title}</h3><p style="color:rgba(248,243,234,.78);max-width:46ch">${m.l.desc}</p>
    <ul class="mood-pcs">${m.l.pieces.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
-   <div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem"><a class="btn light" href="outfit-oclock.html?occ=${m.occ.id}#occasions">See this look →</a><a class="link" href="style-me-up.html#quiz" style="color:var(--ivory)">Find your full style</a></div></div>`;
+   <div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem"><a class="btn light" href="outfit-oclock.html?occ=${m.occ.id}#occasions">See this look →</a><a class="link" href="style-me-up.html#palette" style="color:var(--ivory)">Decode your undertone</a></div></div>`;
   mm.innerHTML=`<div class="fade mood-photo">${M.ph(m.l,'r45')}<span class="mood-tag">${m.n}</span></div>`;
 };
 mc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mi=+b.dataset.i;drawM();track('mood_select',{mood:moods[mi].n})};
