@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Outfit O'Clock — MERROR</title>
-<meta name="description" content="Occasion-based looks, a 7-day style guide and a capsule wardrobe.">
+<meta name="description" content="Occasion-based looks, and a 7-day style guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/merror.css">
-<script src="assets/js/analytics.js"></script>
+<link rel="stylesheet" href="assets/css/merror.css?v=2">
+<script src="assets/js/analytics.js?v=2"></script>
 </head>
 <body>
 <div id="site-header"></div>
 <main>
-<header class="phead" style="--bg:url(../img/story-third-piece.jpg)"><div class="wrap">
+<header class="phead" style="--bg:url(../img/story-third-piece.jpg);--pos:center 46%"><div class="wrap">
   <p class="eyebrow red kicker">02 — Everyday Dressing</p>
   <h1 class="display">Outfit <em>O'Clock</em></h1>
-  <p class="lede">What to wear, whenever. Looks for every occasion, a week of outfits and a wardrobe that works harder.</p>
+  <p class="lede">What to wear, whenever. Looks for every occasion and a week of outfits.</p>
 </div></header>
 <nav class="subnav" aria-label="Sections"><div class="wrap">
-  <a href="#occasions"><b>A</b>Occasion Looks</a><a href="#week"><b>B</b>7-Day Rhythm</a><a href="#capsule"><b>C</b>Capsule Cupboard</a>
+  <a href="#occasions"><b>A</b>Occasion Looks</a><a href="#week"><b>B</b>7-Day Rhythm</a>
 </div></nav>
 
 <section class="sec" id="occasions"><div class="wrap">
@@ -34,19 +34,11 @@
   <div class="wk-panel" id="wk-panel"></div>
 </div></section>
 
-<section class="sec" id="capsule"><div class="wrap">
-  <div class="shead rv"><div><p class="eyebrow red kicker">C</p><h2 class="h1 mt1">Capsule <span class="it">Cupboard</span></h2></div><p class="lede" style="max-width:42ch">A few well-chosen pieces make a lot of outfits. Tap pieces to see what you can still build.</p></div>
-  <div class="cap-grid rv" id="cap-grid"></div>
-  <p class="cap-count" id="cap-count"></p>
-  <div class="combos" id="combos"></div>
-  <div class="mt3 rv"><p class="notice"><b style="font-weight:500">How to build one:</b> pick a palette of 3 to 4 colours, choose pieces that each work with at least three others, and invest in the shoes and outerwear first.</p></div>
-</div></section>
-
 <div id="nlmount"></div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/components.js"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/components.js?v=2"></script>
 <script>
 M.ready(()=>{
 const D=MERROR;M.chrome('outfit-oclock.html');
@@ -81,21 +73,6 @@ const drawW=()=>{
 wt.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;drawW()};
 wp.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;day=(day+ +b.dataset.n+7)%7;drawW()};
 drawW();
-
-/* C — capsule */
-const sel=new Set(D.capPieces.map(p=>p.id));
-const cg=document.getElementById('cap-grid'),cc=document.getElementById('cap-count'),cb=document.getElementById('combos');
-const cats=[...new Set(D.capPieces.map(p=>p.cat))];
-cg.innerHTML=cats.map(c=>`<div class="cap-col"><h4>${c}</h4>${D.capPieces.filter(p=>p.cat===c).map(p=>`<button class="piece on" data-id="${p.id}" aria-pressed="true"><i style="background:${p.h}"></i>${p.n}</button>`).join('')}</div>`).join('');
-const nm=id=>D.capPieces.find(p=>p.id===id).n;
-const drawC=()=>{
-  const ok=D.capOutfits.filter(o=>o.p.every(x=>sel.has(x)));
-  cc.innerHTML=`<em>${sel.size}</em> pieces · <em>${ok.length}</em> outfits`;
-  cb.innerHTML=D.capOutfits.map((o,i)=>`<div class="combo ${o.p.every(x=>sel.has(x))?'':'off'}"><span class="n">0${i+1>9?i+1:i+1}</span><h4>${o.n}</h4><div class="pcs">${o.p.map(x=>`<span>${nm(x)}</span>`).join('')}</div><p class="small">${o.note}</p></div>`).join('');
-  cg.querySelectorAll('.piece').forEach(b=>{const on=sel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-};
-cg.onclick=e=>{const b=e.target.closest('.piece');if(!b)return;sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id);drawC()};
-drawC();
 
 document.getElementById('nlmount').outerHTML=M.newsletterBlock();M.newsletter();M.reveal();M.subnav();
 if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),60);

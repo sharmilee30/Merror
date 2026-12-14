@@ -7,8 +7,8 @@
 <meta name="description" content="Discover what's trending, find inspiration for every occasion and create a style that's unapologetically yours.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/merror.css">
-<script src="assets/js/analytics.js"></script>
+<link rel="stylesheet" href="assets/css/merror.css?v=2">
+<script src="assets/js/analytics.js?v=2"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -75,18 +75,21 @@
 <section class="sec cream tight" id="secC">
   <div class="wrap">
     <div class="shead rv"><div><p class="eyebrow red kicker">Your Studio</p><h2 class="h1 mt1">Style <span class="it">Me Up</span></h2></div><a class="link" href="style-me-up.html">Enter the studio</a></div>
-    <div class="studio rv" style="grid-template-columns:1fr">
+    <div class="studio two rv">
       <a href="style-me-up.html#palette"><div class="n">i.</div><h3 class="h3">UnderTone Decode</h3><p>Five questions, a virtual fabric try-on and a personalised reveal of shades that make you glow.</p><span class="link">Decode your undertone</span></a>
+      <a href="style-me-up.html#stylist"><div class="n">ii.</div><h3 class="h3">AI Stylist</h3><p>Upload a piece you own and get outfit, accessory and shopping ideas.</p><span class="link">Meet your stylist</span></a>
     </div>
   </div>
 </section>
 
 <div id="nlmount"></div>
 </main>
+<!-- Lets Netlify detect the newsletter form at deploy time (the visible one is built by components.js) -->
+<form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="email" name="email"><input name="bot-field"></form>
 <div id="site-footer"></div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/components.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/components.js?v=2"></script>
+<script src="assets/js/home.js?v=3"></script>
 </body>
 </html>

@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Style Me Up — MERROR</title>
-<meta name="description" content="UnderTone Decode — five undertone questions, a virtual fabric try-on and a personalised colour & makeup reveal.">
+<meta name="description" content="UnderTone Decode — five undertone questions, a virtual fabric try-on and a personalised colour & makeup reveal, plus an AI stylist for outfit ideas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/merror.css">
-<script src="assets/js/analytics.js"></script>
+<link rel="stylesheet" href="assets/css/merror.css?v=2">
+<script src="assets/js/analytics.js?v=2"></script>
 </head>
 <body>
 <div id="site-header"></div>
 <main>
-<header class="phead" style="--bg:url(../img/story-palette.jpg)"><div class="wrap">
+<header class="phead" style="--bg:url(../img/studio-cover.jpg);--pos:center 30%"><div class="wrap">
   <p class="eyebrow red kicker">03 — Your Studio</p>
   <h1 class="display">Style <em>Me Up</em></h1>
-  <p class="lede">Discover your undertone, test shades live and reveal the colours that complement you. Your photos stay in your browser.</p>
+  <p class="lede">Discover your undertone and the colours that complement you, or upload a piece and get styling ideas.</p>
 </div></header>
 <nav class="subnav" aria-label="Sections"><div class="wrap">
-  <a href="#palette"><b>i</b>UnderTone Decode</a>
+  <a href="#palette"><b>i</b>UnderTone Decode</a><a href="#stylist"><b>ii</b>AI Stylist</a>
 </div></nav>
 
 <section class="sec cream" id="palette"><div class="wrap">
@@ -34,12 +34,34 @@
   <div id="pca-app" class="pca-shell rv"></div>
 </div></section>
 
+<section class="sec" id="stylist"><div class="wrap">
+  <div class="shead rv"><div><p class="eyebrow red kicker">ii</p><h2 class="h1 mt1">AI <span class="it">Stylist</span></h2></div><span class="demo-badge">Beta</span></div>
+  <div class="chat">
+    <div class="rv">
+      <p class="lede">Upload a piece you own or an outfit, and get ideas for styling it.</p>
+      <p class="notice mt2" style="margin-top:2rem">When you press send, your photo and message go to Google's Gemini AI to create the answer. Google may use them to improve its products. MERROR does not save them. Please avoid photos showing faces or personal details.</p>
+      <label class="drop mt2" id="st-drop" style="margin-top:2rem"><input type="file" id="st-file" accept="image/*" class="sr"><strong>Drop a photo here</strong><span class="small">or click to upload</span></label>
+    </div>
+    <div class="chatbox rv" aria-live="polite">
+      <div class="chat-top"><b>Merror Stylist</b><span class="demo-badge">AI</span></div>
+      <div class="msgs" id="st-msgs"></div>
+      <div class="chat-in">
+        <div id="st-prev"></div>
+        <p class="eyebrow small" style="margin-bottom:.5rem">Occasion (optional)</p>
+        <div class="chips" id="st-occ"></div>
+        <form class="row" id="st-form"><input type="text" id="st-text" maxlength="300" placeholder="Ask anything, e.g. &quot;what shoes go with this?&quot;" aria-label="Message"><button class="sendb" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <div id="nlmount"></div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/components.js"></script>
-<script src="assets/js/colour-analysis.js"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/components.js?v=2"></script>
+<script src="assets/js/colour-analysis.js?v=3"></script>
+<script src="assets/js/stylist.js?v=3"></script>
 <script>
 M.ready(()=>{
   M.chrome('style-me-up.html');

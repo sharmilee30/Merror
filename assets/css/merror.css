@@ -176,7 +176,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spa
 .studio h3{margin:1rem 0 .6rem}
 .studio p{color:var(--muted);margin-bottom:1.2rem}
 .studio a:hover .link{gap:1rem;color:var(--cherry)}
-@media(max-width:860px){.studio{grid-template-columns:1fr}.studio a{border-right:0;margin:0;border-bottom:1px solid var(--line)}}
+.studio.two{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.studio,.studio.two{grid-template-columns:1fr}.studio a{border-right:0;margin:0;border-bottom:1px solid var(--line)}}
 
 /* trending list */
 .trend-list li{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.4rem 0;border-top:1px solid rgba(248,243,234,.2);transition:padding .35s var(--ease)}
@@ -416,7 +417,7 @@ ul.dots li::before{content:'✦';position:absolute;left:0;color:var(--cherry);fo
 .sec:not(.dark):not(.choc):not(.burg):not(.cream):not(.mood):not(.studio-wrap){background:radial-gradient(800px 320px at 100% 0%,rgba(163,21,43,.07),transparent 70%),linear-gradient(180deg,rgba(214,195,168,.34),rgba(248,243,234,0) 340px)}
 .phead{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% 0%,rgba(163,21,43,.16),transparent 62%),radial-gradient(700px 400px at 0% 100%,rgba(214,195,168,.6),transparent 60%),linear-gradient(180deg,#f3e6d4,#f8f3ea)}
 .phead .wrap{position:relative;z-index:2}
-.phead::after{content:'';position:absolute;top:0;right:0;bottom:0;width:46%;background:var(--bg) center 20%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);opacity:.9;z-index:1}
+.phead::after{content:'';position:absolute;top:0;right:0;bottom:0;width:46%;background:var(--bg) var(--pos,center 20%)/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);opacity:.9;z-index:1}
 @media(max-width:860px){.phead::after{width:100%;opacity:.16;-webkit-mask-image:none;mask-image:none}}
 .mood{background:radial-gradient(900px 500px at 100% 0%,rgba(163,21,43,.45),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(214,195,168,.15),transparent 60%),linear-gradient(160deg,#5e1220,#1c1112);color:var(--ivory)}
 .mood-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(24px,5vw,80px);align-items:center}

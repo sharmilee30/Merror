@@ -242,8 +242,16 @@
     skippedTryOn: false,
     stream: null,
     rafId: null,
-    finalResult: null
+    finalResult: null,
+    completionSent: false // so quiz_complete is counted once per quiz attempt
   };
+
+  /* GA4: the visitor answered all 5 questions and is now seeing the reveal screen. */
+  function trackQuizComplete() {
+    if (state.completionSent || state.answers.some(a => a === null)) return;
+    state.completionSent = true;
+    if (window.track) window.track('quiz_complete');
+  }
 
   /* ---------- 5. STRENGTHENED UNDERTONE ALGORITHM (75:25) ---------- */
   function computeQuizAnalysis(answers) {
@@ -1393,6 +1401,7 @@
       state.stage = 'results';
       render();
       mount.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      trackQuizComplete();
       if (window.track) window.track('colour_analysis_reveal', { mode: 'quiz_only', undertone: state.finalResult.primary });
       return;
     }
@@ -1408,6 +1417,7 @@
       state.stage = 'results';
       render();
       mount.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      trackQuizComplete();
       if (window.track) window.track('colour_analysis_reveal', { mode: state.finalResult.usedTryOnPrefs ? 'quiz_plus_user_prefs' : 'quiz_unsure_prefs', undertone: state.finalResult.primary });
       return;
     }
@@ -1428,6 +1438,7 @@
       state.quizTransitioning = false;
       state.quizResult = null;
       state.finalResult = null;
+      state.completionSent = false;
       state.triedIndices = new Set();
       state.preferredTryIds = new Set();
       state.unsureTryPref = false;

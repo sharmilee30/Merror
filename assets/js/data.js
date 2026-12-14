@@ -91,6 +91,11 @@ const P={};
  ['whitetop','Fitted white top','hm',599,'fitted white top'],
  ['lightjeans','Light-wash straight jeans','myntra',1799,'light wash straight jeans'],
  ['pinkshirt','Pink mandarin-collar shirt','myntra',1299,'pink mandarin collar shirt'],
+ ['pinkover','Oversized pink shirt','myntra',1299,'women oversized pink shirt'],
+ ['croptop','White crop top','hm',499,'white crop top'],
+ ['hoodblk','Black oversized hoodie','hm',1499,'women black oversized hoodie'],
+ ['sheerskirt','Sheer lace overskirt','myntra',1499,'women sheer lace skirt'],
+ ['skinnyjeans','Light-wash skinny jeans','myntra',1799,'women light wash skinny jeans'],
  ['navysneak','Navy sneakers','myntra',2199,'navy sneakers'],
  ['overcoat','Dark wool-blend overcoat','zara',6990,'dark overcoat women'],
  ['tealtote','Teal structured tote','ajio',2499,'teal tote bag'],
@@ -167,11 +172,11 @@ const occasions=[
   {title:'The Camel Suit',desc:'A camel blazer with matching wide-leg trousers, pointed heels and sunglasses. A one-colour power look.',pieces:['Camel blazer','Matching wide-leg trousers','Pointed pumps','Tinted sunglasses'],tip:'A matching set looks expensive, however you buy it.',img:'look-office-1',a:'#b89f82',b:'#4a3528',shop:['camelblz', 'camelpants', 'pumps', 'shades']},
   {title:'Blazer-and-Denim Friday',desc:'A black blazer worn open over a fitted white top and light-wash jeans.',pieces:['Black blazer','Fitted white top','Light-wash jeans','Loafers'],tip:'Dress denim up with one sharp layer.',img:'look-office-2',a:'#2a2a2a',b:'#8a8883',shop:['blkblz', 'whitetop', 'lightjeans', 'loafer']}]},
  {id:'college',name:'College & Everyday',blurb:'Comfortable, repeatable, effortlessly cool.',looks:[
-  {title:'Pink Shirt, Easy Denim',desc:'A pink mandarin-collar shirt with light-wash jeans and navy sneakers.',pieces:['Pink mandarin-collar shirt','Light-wash jeans','Navy sneakers','Smartwatch'],tip:'Pastel shirts make denim look fresh.',img:'look-college-1',a:'#e7bfb5',b:'#3d5a8a',shop:['pinkshirt', 'lightjeans', 'navysneak']},
+  {title:'Pink Shirt, Easy Denim',desc:'An open pink shirt layered over a white crop top with light-wash skinny jeans.',pieces:['Oversized pink shirt','White crop top','Light-wash skinny jeans','Watch and sunglasses'],tip:'Roll the sleeves and leave the shirt open for an easy layered look.',img:'look-college-1',a:'#e7bfb5',b:'#3d5a8a',shop:['pinkover', 'croptop', 'skinnyjeans', 'shades']},
   {title:'The Cold-Morning Lecture',desc:'A dark overcoat with a teal tote and a notebook in hand.',pieces:['Dark overcoat','Teal structured tote','Notebook','Black trousers'],tip:'Pick a bag with one pop of colour.',img:'look-college-2',a:'#2f6f6a',b:'#0e2a29',shop:['overcoat', 'tealtote', 'blkpants']}]},
  {id:'street',name:'Streetwear',blurb:'Volume, layers and sneakers worth talking about.',looks:[
-  {title:'Hood Up',desc:'A heavyweight brown hoodie with black trousers, pulled low.',pieces:['Brown oversized hoodie','Black cargo pants','Chunky sneakers','Silver hoops'],tip:'Keep the colours earthy and the shapes big.',img:'look-street-1',a:'#6d625a',b:'#1c1a19',shop:['hoodbrn', 'cargo', 'sneak', 'hoops']},
-  {title:'Leather Bomber',desc:'A black leather bomber over a white tee with cropped grey trousers and black derbies.',pieces:['Leather bomber','White tee','Cropped grey trousers','Black derbies'],tip:'A crop at the ankle makes tailored trousers feel street-ready.',img:'look-street-2',a:'#2a2a2a',b:'#5e1220',shop:['bomber', 'whitetee', 'greytrs', 'derby']}]},
+  {title:'Hood Up',desc:'A black oversized hoodie worn hood up against a painted wall, ready to pair with cargos and chunky sneakers.',pieces:['Black oversized hoodie','Black cargo pants','Chunky sneakers','Silver hoops'],tip:'An all-black base lets a colourful backdrop do the talking.',img:'look-street-1',a:'#6d625a',b:'#1c1a19',shop:['hoodblk', 'cargo', 'sneak', 'hoops']},
+  {title:'Leather and Lace',desc:'A black leather jacket slung over one shoulder, a fitted white top and a sheer printed skirt layered over jeans.',pieces:['Black leather jacket','Fitted white top','Sheer printed overskirt','Blue jeans'],tip:'Layer something sheer over denim to make basics feel new.',img:'look-street-2',a:'#2a2a2a',b:'#5e1220',shop:['leather', 'whitetop', 'sheerskirt', 'straightjn']}]},
  {id:'festive',name:'Festive & Ethnic',blurb:'Heritage, remixed. Tradition with a modern cut.',looks:[
   {title:'Floral Embroidered Kurta Set',desc:'A white kurta with soft floral embroidery, matching straight pants and a draped dupatta.',pieces:['White embroidered kurta','Matching straight pants','Dupatta','Embroidered juttis'],tip:'Pastels and whites feel fresh in daylight celebrations.',img:'look-festive-1',a:'#efe6d6',b:'#b89f82',shop:['whitekurta', 'juttis']},
   {title:'The Red & Black Drape',desc:'A black-and-red drape with a beaded necklace and gold earrings.',pieces:['Red and black saree-style drape','Beaded necklace','Gold earrings','Bindi'],tip:'Red and black is a bold, timeless pairing.',img:'look-festive-2',a:'#a3152b',b:'#14080b',shop:['drape', 'beadneck', 'goldear']}]},
@@ -190,34 +195,12 @@ const occasions=[
 ];
 const week=[
  {d:'Monday',fab:'Unlined tropical wool, tencel',hack:'Carry the blazer on the commute and wear it only inside the AC.',t:'Office Chic',combo:'Grey tweed blazer, black top, black wide-leg trousers',foot:'Pointed pumps or loafers',acc:'Structured tote, slim watch',tip:'Keep the palette tonal. Texture does the talking.',img:'week-mon',a:'#b89f82',b:'#4a3528'},
- {d:'Tuesday',fab:'Heavy-GSM cotton, washed denim',hack:'Dark washes hide monsoon splashes.',t:'Casual Cool',combo:'Mustard hoodie, dark relaxed jeans',foot:'Canvas high-tops',acc:'Smartwatch, crossbody bag',tip:'One bright piece with dark denim always works.',img:'week-tue',a:'#c9a227',b:'#3a2820'},
+ {d:'Tuesday',fab:'Heavy-GSM cotton, washed denim',hack:'Dark washes hide monsoon splashes.',t:'Casual Cool',combo:'Mustard hoodie, washed grey slim jeans',foot:'Chunky white sneakers',acc:'Round glasses, beaded bracelet',tip:'One warm, bright piece lifts quiet denim.',img:'week-tue',a:'#c9a227',b:'#3a2820'},
  {d:'Wednesday',fab:'Modal, tencel',hack:'Modal drapes cool against humid skin.',t:'Minimalist Mood',combo:'Black blazer, black flared trousers, nothing extra',foot:'Black ankle boots',acc:'Thin gold chain, small tote',tip:'Pick one colour family and let the cut do the work.',img:'week-wed',a:'#d6c3a8',b:'#7a6350'},
- {d:'Thursday',fab:'Linen blends, chanderi',hack:'Crease-resistant blends survive a crowded metro.',t:'Smart Casuals',combo:'Camel double-breasted overcoat, tailored trousers, sunglasses',foot:'Leather derbies',acc:'Watch, tinted shades',tip:'A great coat makes everything underneath look intentional.',img:'week-thu',a:'#6d625a',b:'#2a1f18'},
+ {d:'Thursday',fab:'Wool-blend check, cotton poplin',hack:'Wear the blazer over your shoulders until you reach the AC.',t:'Smart Casuals',combo:'Checked blazer, striped blue shirt, loose tie, dark wide-leg trousers',foot:'Pointed black pumps',acc:'Slim oval sunglasses',tip:'Leave the tie loose so tailoring feels relaxed.',img:'week-thu',a:'#6d625a',b:'#2a1f18'},
  {d:'Friday',fab:'Cotton twill, stretch cotton',hack:'In monsoon, hem 2 to 3 cm above the ankle.',t:'Friday Fits',combo:'Snake-print flared trousers, fitted black top',foot:'Pointed ankle boots',acc:'Mini shoulder bag, silver hoops',tip:'Let the trousers be loud and keep the top quiet.',img:'week-fri',a:'#a3152b',b:'#3a0b13'},
  {d:'Saturday',fab:'Sequins on a modal base',hack:'Dark or patterned silks hide sweat; carry a spare layer for AC venues.',t:'Party Ready',combo:'Gold sequin dress, statement earrings',foot:'Strappy heels',acc:'Clutch, drop earrings',tip:'When the dress sparkles, keep everything else simple.',img:'week-sat',a:'#5e1220',b:'#14080b'},
  {d:'Sunday',fab:'Khadi-denim, jersey',hack:'Choose grip-sole slides for wet floors.',t:'Effortless Comfort',combo:'Oversized hooded sweatshirt, relaxed trousers',foot:'Clean sneakers or slides',acc:'Baseball cap, tote',tip:'Comfort is a style. Choose pieces that feel good.',img:'week-sun',a:'#efe0a8',b:'#b89f82'}
-];
-const capPieces=[
- {id:'wt',cat:'Tops & Shirts',n:'White shirt',h:'#f4f1ea'},{id:'bt',cat:'Tops & Shirts',n:'Black fitted tee',h:'#1c1a19'},{id:'gt',cat:'Tops & Shirts',n:'Graphic tee',h:'#b89f82'},
- {id:'dj',cat:'Denim & Trousers',n:'Blue straight jeans',h:'#3d5a8a'},{id:'bk',cat:'Denim & Trousers',n:'Black trousers',h:'#2a2a2a'},{id:'bg',cat:'Denim & Trousers',n:'Beige pleated trousers',h:'#d6c3a8'},
- {id:'bz',cat:'Blazers & Outerwear',n:'Beige blazer',h:'#c9b394'},{id:'lj',cat:'Blazers & Outerwear',n:'Leather jacket',h:'#3a2820'},{id:'tc',cat:'Blazers & Outerwear',n:'Trench coat',h:'#b89f82'},
- {id:'bd',cat:'Dresses',n:'Black slip dress',h:'#14080b'},{id:'sd',cat:'Dresses',n:'Shirt dress',h:'#a3b0c8'},
- {id:'sn',cat:'Shoes',n:'White sneakers',h:'#ffffff'},{id:'lf',cat:'Shoes',n:'Loafers',h:'#4b3228'},{id:'bo',cat:'Shoes',n:'Ankle boots',h:'#1c1a19'},
- {id:'tt',cat:'Accessories',n:'Leather tote',h:'#5e1220'},{id:'hp',cat:'Accessories',n:'Silver hoops',h:'#c0c0c0'}
-];
-const capOutfits=[
- {n:'The Desk-to-Dinner',p:['wt','bk','bz','lf'],note:'Shirt, trousers, blazer, loafers. The reliable one.'},
- {n:'Weekend Errands',p:['gt','dj','sn','tt'],note:'Easy, relaxed and bag-ready.'},
- {n:'Monochrome Mood',p:['bt','bk','bo','hp'],note:'All black, with a pop of silver.'},
- {n:'Smart Casual Friday',p:['wt','dj','bz','sn'],note:'Dress up denim with a blazer.'},
- {n:'Night-Out Slip',p:['bd','lj','bo','hp'],note:'Slip dress, leather jacket, boots.'},
- {n:'Brunch Layers',p:['bt','bg','tc','sn'],note:'Beige on beige, and a black top for contrast.'},
- {n:'The Shirt Dress Day',p:['sd','tc','lf','tt'],note:'One piece, polished in seconds.'},
- {n:'Rainy-Day Trench',p:['gt','bk','tc','bo'],note:'Weather-proof and stylish.'},
- {n:'Date-Night Denim',p:['bt','dj','lj','bo'],note:'Classic combination, always works.'},
- {n:'Dress It Down',p:['bd','wt','sn'],note:'Slip dress over a white shirt, with sneakers.'},
- {n:'Neutral Brunch',p:['wt','bg','lf','hp'],note:'Soft palette, strong style.'},
- {n:'The Everyday Uniform',p:['gt','bk','sn','tt'],note:'Graphic tee, black trousers, white sneakers.'}
 ];
 const seasons=[
  {id:'summer',name:'Summer',fab:['Linen','Cotton poplin','Seersucker','Light denim'],ideas:['Linen co-ord with sneakers','Slip dress and flat sandals','Boxy tee with tailored shorts'],col:[{n:'Butter',h:'#efe0a8'},{n:'White',h:'#f8f3ea'},{n:'Sky',h:'#a3b0c8'},{n:'Terracotta',h:'#b86a4a'}],acc:['Tinted sunglasses','Straw tote','Bandana scarf'],img:'season-summer',a:'#efe0a8',b:'#b86a4a'},
@@ -306,8 +289,8 @@ const index=[
  {t:'Fashion Buzz (Live)',k:"What's Poppin'",u:'whats-poppin.html#buzz',x:'live women fashion industry news brands designers runways campaigns'},
  ...occasions.map(o=>({t:o.name,k:'Occasion',u:'outfit-oclock.html#occasions',x:o.blurb+' '+o.looks.map(l=>l.title+' '+l.desc).join(' ')})),
  ...week.map(w=>({t:w.d+': '+w.t,k:'7-Day Guide',u:'outfit-oclock.html#week',x:w.combo})),
- {t:'Capsule Cupboard',k:'Wardrobe',u:'outfit-oclock.html#capsule',x:'capsule wardrobe essentials mix and match'},
+ {t:'AI Stylist',k:'Style Me Up',u:'style-me-up.html#stylist',x:'ai stylist upload photo outfit ideas chatbot assistant what to wear'},
  {t:'UnderTone Decode & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'undertone decode personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
 ];
-window.MERROR={RET,P,shop,trends,launches,celebs,blueprints,buzz,stories,occasions,week,capPieces,capOutfits,seasons,S,quiz,stylist,occNote,palettes,index};
+window.MERROR={RET,P,shop,trends,launches,celebs,blueprints,buzz,stories,occasions,week,seasons,S,quiz,stylist,occNote,palettes,index};
 })();

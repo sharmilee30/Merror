@@ -29,11 +29,8 @@ const ico={
 };
 /* Social links: replace each url with your real profile (leave '' to keep the icon inactive). */
 M.social=[
- {n:'Instagram',url:'',d:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>'},
- {n:'Pinterest',url:'',d:'<circle cx="12" cy="12" r="9"/><path d="M10.5 20l2-8M9.2 11.5c-.6-2.600 1.200-4.500 3.300-4.500 2 0 3.200 1.400 3 3.200-.2 1.900-1.300 3.200-2.800 3.200-1 0-1.600-.7-1.400-1.600"/>'},
- {n:'YouTube',url:'',d:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.500v5l4.500-2.500z" fill="currentColor"/>'},
- {n:'X',url:'',d:'<path d="M4 4l16 16M20 4L4 20"/>'},
- {n:'TikTok',url:'',d:'<path d="M14 3v11.500a3.500 3.500 0 1 1-3.500-3.500M14 3c.4 2.500 2 4 4.500 4.200"/>'}
+ {n:'Instagram',url:'https://www.instagram.com/merror.me',d:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>'},
+ {n:'YouTube',url:'https://www.youtube.com/@MERRORme',d:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.500v5l4.500-2.500z" fill="currentColor"/>'}
 ];
 M.socialHTML=()=>`<ul class="social" aria-label="Social media">${M.social.map(s=>`<li><a href="${s.url||'#'}" ${s.url?'target="_blank" rel="noopener noreferrer"':'onclick="return false" title="Link coming soon"'} aria-label="MERROR on ${s.n}"><svg viewBox="0 0 24 24">${s.d}</svg></a></li>`).join('')}</ul>`;
 const nav=[['whats-poppin.html',"What's Poppin'"],['outfit-oclock.html',"Outfit O'Clock"],['style-me-up.html','Style Me Up']];
@@ -50,8 +47,8 @@ M.chrome=function(active,home){
   document.getElementById('site-footer').outerHTML=`<footer class="ftr"><div class="wrap">
    <div class="ftr-top"><div><img class="logo" src="assets/img/brand/merror-logo-light.png" alt="MERROR — your personal styling platform"><p style="max-width:34ch;color:rgba(248,243,234,.7);margin-top:1rem">ME is the focus. RROR is the journey: Recognise. Reflect. Own. Reveal.</p><h5 style="margin-top:1.8rem">Follow MERROR</h5>${M.socialHTML()}</div>
     <div><h5>Explore</h5><ul>${nav.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}</ul></div>
-    <div><h5>Inside</h5><ul><li><a href="whats-poppin.html#trend-radar">Trend Radar</a></li><li><a href="outfit-oclock.html#week">7-Day Style Guide</a></li><li><a href="outfit-oclock.html#capsule">Capsule Cupboard</a></li></ul></div>
-    <div><h5>Studio</h5><ul><li><a href="style-me-up.html#palette">UnderTone Decode</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div></div>
+    <div><h5>Inside</h5><ul><li><a href="whats-poppin.html#trend-radar">Trend Radar</a></li><li><a href="outfit-oclock.html#week">7-Day Style Guide</a></li></ul></div>
+    <div><h5>Studio</h5><ul><li><a href="style-me-up.html#stylist">AI Stylist</a></li><li><a href="style-me-up.html#palette">UnderTone Decode</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div></div>
    <div class="ftr-bot"><span>© <span id="yr"></span> MERROR · Your personal styling platform</span><span>Shopping links open external retailers</span></div></div></footer>`;
   document.getElementById('yr').textContent=new Date().getFullYear();
   const hdr=document.getElementById('hdr');
@@ -99,11 +96,23 @@ M.subnav=function(){
   const f=()=>{let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<180)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
   f();addEventListener('scroll',f,{passive:true});
 };
+/* Sign-ups are collected by Netlify Forms (the matching hidden form is in index.html). */
 M.newsletter=function(){
   const f=document.getElementById('nl');if(!f)return;
-  f.onsubmit=e=>{e.preventDefault();f.outerHTML='<p class="h3 it" role="status">Thank you. You\'re on the list. <span class="small" style="display:block;margin-top:.5rem"></span></p>'};
+  const msg=f.parentNode.appendChild(Object.assign(document.createElement('p'),{className:'lede'}));
+  msg.setAttribute('role','status');msg.style.marginTop='1rem';
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const btn=f.querySelector('button');btn.disabled=true;msg.textContent='';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f))});
+      if(!r.ok)throw new Error(r.status);
+      window.track&&track('newsletter_signup');
+      msg.remove();f.outerHTML='<p class="h3 it" role="status">Thank you. You\'re on the list.</p>';
+    }catch(err){btn.disabled=false;msg.textContent='Sorry, that didn\'t go through. Please try again.'}
+  };
 };
 M.ready=function(fn){document.readyState!=='loading'?fn():document.addEventListener('DOMContentLoaded',fn)};
 M.newsletterBlock=()=>`<section class="sec burg" id="newsletter"><div class="wrap news"><div><p class="eyebrow kicker">The Weekly Reveal</p><h2 class="h2 mt1">One email. <em class="it">Five looks.</em> Zero noise.</h2></div>
- <div><p class="lede" style="margin-bottom:1.6rem">Trends, launches and styling ideas, delivered every Friday.</p><form id="nl"><input type="email" required placeholder="Your email address" aria-label="Email address"><button>Subscribe →</button></form></div></div></section>`;
+ <div><p class="lede" style="margin-bottom:1.6rem">Trends, launches and styling ideas, delivered every Friday.</p><form id="nl"><input type="hidden" name="form-name" value="newsletter"><input type="email" name="email" required placeholder="Your email address" aria-label="Email address"><button>Subscribe →</button></form></div></div></section>`;
 })();
