@@ -161,8 +161,8 @@ const buzz=[
 ];
 const stories=[
  {id:'s1',tag:'Trend Radar',title:'Why everyone\'s wearing a third piece',d:'The styling rule that turns basics into outfits.',img:'story-third-piece',a:'#b89f82',b:'#4a3528',url:'whats-poppin.html#trend-radar'},
- {id:'s2',tag:'Style Guide',title:'How to dress for a 9-to-9 day',d:'One outfit, three settings: lecture, lunch, late-night.',img:'story-9to9',a:'#5e1220',b:'#1c1a19',url:'outfit-oclock.html#week'},
- {id:'s3',tag:'Latest Launches',title:'Five Indian labels to bookmark this season',d:'Fresh cuts, honest prices.',img:'story-labels',a:'#d6c3a8',b:'#7a6350',url:'whats-poppin.html#launches'},
+ {id:'s2',tag:'Style Guide',title:'How to dress for a 9-to-9 day',d:'One outfit, three settings: lecture, lunch, late-night.',img:'story-9to9',a:'#5e1220',b:'#1c1a19',url:'outfit-oclock.html#finder'},
+ {id:'s3',tag:'Latest Launches',title:'Five Indian labels to bookmark this season',d:'Fresh cuts, honest prices.',img:'story-labels',a:'#d6c3a8',b:'#7a6350',url:'whats-poppin.html#buzz'},
  {id:'s4',tag:'Style Me Up',title:'What your colour palette says about you',d:'Undertones, explained without the jargon.',img:'story-palette',a:'#a3152b',b:'#4a0a14',url:'style-me-up.html#palette'}
 ];
 
@@ -170,9 +170,9 @@ const stories=[
 const occasions=[
  {id:'office',name:'Office & Corporate',blurb:'Polished without the stiffness. Sharp lines, soft fabrics.',looks:[
   {title:'The Camel Suit',desc:'A camel blazer with matching wide-leg trousers, pointed heels and sunglasses. A one-colour power look.',pieces:['Camel blazer','Matching wide-leg trousers','Pointed pumps','Tinted sunglasses'],tip:'A matching set looks expensive, however you buy it.',img:'look-office-1',a:'#b89f82',b:'#4a3528',shop:['camelblz', 'camelpants', 'pumps', 'shades']},
-  {title:'Blazer-and-Denim Friday',desc:'A black blazer worn open over a fitted white top and light-wash jeans.',pieces:['Black blazer','Fitted white top','Light-wash jeans','Loafers'],tip:'Dress denim up with one sharp layer.',img:'look-office-2',a:'#2a2a2a',b:'#8a8883',shop:['blkblz', 'whitetop', 'lightjeans', 'loafer']}]},
+  {title:'Soft Suit Friday',desc:'A relaxed beige blazer and trousers over a black top.',pieces:['Beige blazer','Black top','Beige trousers','Loafers'],tip:'A black base makes soft beige look sharp.',img:'trend-soft-tailoring',a:'#d6c3a8',b:'#6d625a',shop:['beigeblz', 'blkfit', 'pleated', 'loafer']}]},
  {id:'college',name:'College & Everyday',blurb:'Comfortable, repeatable, effortlessly cool.',looks:[
-  {title:'Pink Shirt, Easy Denim',desc:'An open pink shirt layered over a white crop top with light-wash skinny jeans.',pieces:['Oversized pink shirt','White crop top','Light-wash skinny jeans','Watch and sunglasses'],tip:'Roll the sleeves and leave the shirt open for an easy layered look.',img:'look-college-1',a:'#e7bfb5',b:'#3d5a8a',shop:['pinkover', 'croptop', 'skinnyjeans', 'shades']},
+  {title:'Open Shirt Days',desc:'A blue striped shirt worn open over a white top with relaxed jeans.',pieces:['Blue striped shirt','White top','Relaxed blue jeans','Round sunglasses'],tip:'Roll the cuffs and leave the shirt open.',img:'look-college-shirt',a:'#b7cde3',b:'#3d5a8a',shop:['whiteshirt', 'baggy', 'sneak', 'shades']},
   {title:'The Cold-Morning Lecture',desc:'A dark overcoat with a teal tote and a notebook in hand.',pieces:['Dark overcoat','Teal structured tote','Notebook','Black trousers'],tip:'Pick a bag with one pop of colour.',img:'look-college-2',a:'#2f6f6a',b:'#0e2a29',shop:['overcoat', 'tealtote', 'blkpants']}]},
  {id:'street',name:'Streetwear',blurb:'Volume, layers and sneakers worth talking about.',looks:[
   {title:'Hood Up',desc:'A black oversized hoodie worn hood up against a painted wall, ready to pair with cargos and chunky sneakers.',pieces:['Black oversized hoodie','Black cargo pants','Chunky sneakers','Silver hoops'],tip:'An all-black base lets a colourful backdrop do the talking.',img:'look-street-1',a:'#6d625a',b:'#1c1a19',shop:['hoodblk', 'cargo', 'sneak', 'hoops']},
@@ -187,10 +187,10 @@ const occasions=[
   {title:'Corset & Cream Trousers',desc:'A black ruffle-trimmed corset top with wide-leg cream trousers.',pieces:['Black ruffle corset top','Cream wide-leg trousers','Block-heel mules','Silver jhumkas'],tip:'Brocade or zari trim turns any corset into festive wear.',img:'look-sangeet-1',a:'#1c1a19',b:'#d6c3a8',shop:['corsetemb','satintrs','jhumka']},
   {title:'The Minimal Saree',desc:'A pale saree with small star motifs and a sheer black-bordered blouse.',pieces:['Pale saree with star motifs','Sheer black blouse','Oxidised earrings','Flat sandals'],tip:'For a modern drape, swap the blouse for a fitted bodysuit or a cropped blazer.',img:'look-sangeet-2',a:'#9aa68b',b:'#3c4635',shop:['minisaree','jhumka']}]},
  {id:'travel',name:'Travel & Vacation',blurb:'Pack light, look sharp, stay comfortable.',looks:[
-  {title:'Airport Pink',desc:'A hot-pink jacket with straight jeans and a matching pink cabin trolley.',pieces:['Pink jacket','Straight jeans','Pointed flats','Pink cabin trolley'],tip:'A colour-matched bag makes any outfit look planned.',img:'look-travel-1',a:'#e7bfb5',b:'#c2185b',shop:['pinkjkt', 'straightjn', 'ptflats', 'trolley']},
+  {title:'Sunny Raincoat',desc:'A yellow raincoat that keeps a rainy trip bright.',pieces:['Yellow raincoat','Straight trousers','Grip-sole shoes','Tote bag'],tip:'One bright layer is all a travel outfit needs.',img:'trend-monsoon',a:'#c99a2e',b:'#3a2820',shop:['raincoat', 'strj', 'sneak', 'canvastote']},
   {title:'The Sunny Sundress',desc:'A floral mini sundress with sunglasses, ideal for warm-weather escapes.',pieces:['Floral mini sundress','Tinted sunglasses','Flat sandals','Woven bag'],tip:'Pack dresses: one piece, no outfit planning.',img:'look-travel-2',a:'#efe0a8',b:'#b89f82',shop:['sundress', 'shades', 'sandals', 'strawtote']}]},
  {id:'brunch',name:'Brunch & Date',blurb:'Relaxed romance. Pretty without trying too hard.',looks:[
-  {title:'The Printed Co-ord',desc:'A relaxed printed top and matching wide-leg pants with a woven bag and flat sandals.',pieces:['Printed relaxed top','Matching wide-leg pants','Woven bag','Flat sandals'],tip:'Matching prints mean zero decisions.',img:'look-brunch-1',a:'#d6c3a8',b:'#6d625a',shop:['printset', 'strawtote', 'sandals']},
+  {title:'Coastal Stripes',desc:'A striped knit polo with wide-leg blue trousers.',pieces:['Striped knit polo','Wide-leg trousers','Flat shoes','Canvas tote'],tip:'Keep the bag neutral so the stripes stand out.',img:'look-brunch-knit',a:'#efe6d6',b:'#1f2c4d',shop:['polo', 'wideleg', 'flats', 'canvastote']},
   {title:'Satin & Camel',desc:'A black satin cami with a camel blazer slipped off the shoulder.',pieces:['Black satin cami','Camel blazer','Gold huggies','Layered chains'],tip:'Wear a blazer off the shoulder for relaxed polish.',img:'look-brunch-2',a:'#b89f82',b:'#2a2a2a',shop:['satincami', 'camelblz', 'huggies', 'chains']}]}
 ];
 const week=[
@@ -287,8 +287,10 @@ const palettes={
 const index=[
  {t:'Trend Radar (Live)',k:"What's Poppin'",u:'whats-poppin.html#trend-radar',x:'live women fashion trends indian style silhouettes ethnic sustainable'},
  {t:'Fashion Buzz (Live)',k:"What's Poppin'",u:'whats-poppin.html#buzz',x:'live women fashion industry news brands designers runways campaigns'},
- ...occasions.map(o=>({t:o.name,k:'Occasion',u:'outfit-oclock.html#occasions',x:o.blurb+' '+o.looks.map(l=>l.title+' '+l.desc).join(' ')})),
- ...week.map(w=>({t:w.d+': '+w.t,k:'7-Day Guide',u:'outfit-oclock.html#week',x:w.combo})),
+ {t:'Capsule Wardrobe',k:"Outfit O'Clock",u:'outfit-oclock.html#capsule',x:'capsule wardrobe essentials basics college work weekend outfits'},
+ {t:'Colour Match',k:"Outfit O'Clock",u:'outfit-oclock.html#palette-match',x:'colour color palette combination goes with matching'},
+ {t:'Aesthetic Quiz',k:"Outfit O'Clock",u:'outfit-oclock.html#aesthetic',x:'aesthetic quiz clean girl old money coquette streetwear boho y2k'},
+ {t:"What\\'s the Occasion?",k:"Outfit O'Clock",u:'outfit-oclock.html#finder',x:'occasion budget outfit finder office college brunch party vacation festive what to wear'},
  {t:'AI Stylist',k:'Style Me Up',u:'style-me-up.html#stylist',x:'ai stylist upload photo outfit ideas chatbot assistant what to wear'},
  {t:'UnderTone Decode & Try-On',k:'Style Me Up',u:'style-me-up.html#palette',x:'undertone decode personal colour analysis virtual try-on undertone warm cool neutral olive swatches makeup'}
 ];

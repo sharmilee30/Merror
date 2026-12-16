@@ -1,6 +1,7 @@
 /* MERROR stylist: sends the visitor's photo and question to Google Gemini and returns outfit ideas.
    The API key is read from the GEMINI_API_KEY environment variable. Never write the key in this file. */
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+// Tried in order: if Google says one model is busy, the next one is used.
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 const MAX_IMAGE_CHARS = 4 * 1024 * 1024; // base64 length; the browser shrinks photos well below this
 
 const reply = (statusCode, data) => ({
@@ -39,21 +40,32 @@ exports.handler = async function (event) {
   parts.push({ text: `Visitor's request: ${message || 'Style this for me.'}\nOccasion: ${occasion || 'any'}` });
 
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: PROMPT }] },
-        contents: [{ role: 'user', parts }],
-        generationConfig: { responseMimeType: 'application/json' }
-      }),
-      signal: AbortSignal.timeout(25000)
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: PROMPT }] },
+      contents: [{ role: 'user', parts }],
+      generationConfig: { responseMimeType: 'application/json' }
     });
-    if (res.status === 429) return reply(429, { error: 'The stylist has reached its free limit for now. Please try again later.' });
-    if (!res.ok) {
-      console.error('Gemini error', res.status, (await res.text()).slice(0, 500));
-      return reply(502, { error: `The AI service returned an error (${res.status}).` });
+    let res;
+    for (const model of MODELS) {
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body,
+          signal: AbortSignal.timeout(12000)
+        });
+      } catch (e) {
+        console.error(model, 'did not answer:', e.message);
+        res = null;
+        continue;
+      }
+      if (res.ok) break;
+      console.error('Gemini error', model, res.status, (await res.text()).slice(0, 500));
+      if (res.status !== 429 && res.status < 500) break; // another model will not help
     }
+    if (res && res.status === 429) return reply(429, { error: 'The stylist has reached its free limit for now. Please try again later.' });
+    if (!res || res.status >= 500) return reply(503, { error: 'The stylist is very busy right now. Please try again in a minute.' });
+    if (!res.ok) return reply(502, { error: `The AI service returned an error (${res.status}).` });
     const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
     return reply(200, JSON.parse(text));

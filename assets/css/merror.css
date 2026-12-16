@@ -45,6 +45,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spa
 /* buttons / links */
 .btn{display:inline-flex;align-items:center;gap:.9rem;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;padding:1rem 1.8rem;border:1px solid currentColor;transition:.35s var(--ease)}
 .btn:hover{background:var(--char);color:var(--ivory);border-color:var(--char)}
+.btn[hidden]{display:none}
 .btn.solid{background:var(--char);color:var(--ivory);border-color:var(--char)}
 .btn.solid:hover{background:var(--cherry);border-color:var(--cherry)}
 .btn.light{color:var(--ivory)}
@@ -176,7 +177,9 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spa
 .studio h3{margin:1rem 0 .6rem}
 .studio p{color:var(--muted);margin-bottom:1.2rem}
 .studio a:hover .link{gap:1rem;color:var(--cherry)}
-.studio.two{grid-template-columns:1fr 1fr}
+.studio.two{grid-template-columns:1fr 1fr}.studio.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.studio.four{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.studio.four{grid-template-columns:1fr}}
 @media(max-width:860px){.studio,.studio.two{grid-template-columns:1fr}.studio a{border-right:0;margin:0;border-bottom:1px solid var(--line)}}
 
 /* trending list */
@@ -438,7 +441,7 @@ ul.dots li::before{content:'✦';position:absolute;left:0;color:var(--cherry);fo
 .mmenu .brand .lg-dark{display:none}.mmenu .brand .lg-light{display:block}
 @media(max-width:860px){.brand img{height:56px}.subnav{top:66px}}
 section[id]{scroll-margin-top:150px}
-.phil-logo{width:min(440px,100%);margin-left:auto;mix-blend-mode:multiply;display:block}
+.phil-logo{width:min(440px,100%);margin:0 auto;mix-blend-mode:multiply;display:block}
 @media(max-width:860px){.phil-logo{display:none}}
 .sub-lede{margin-top:1rem;color:var(--muted);max-width:52ch}
 
@@ -624,7 +627,7 @@ section[id]{scroll-margin-top:150px}
 .wp-texplore-btn{display:inline-flex;align-items:center;gap:.45rem;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cherry);font-weight:500;padding:.2rem 0;transition:gap .25s}
 .wp-texplore-btn:hover{gap:.7rem}
 
-.wp-tdrawer{position:absolute;inset:0;z-index:6;background:rgba(248,243,234,.98);padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+.wp-tdrawer{position:absolute;inset:auto 0 0 0;max-height:100%;border-top:1px solid var(--line);box-shadow:0 -14px 34px rgba(28,26,25,.12);z-index:6;background:rgba(248,243,234,.98);padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
 .wp-tdrawer.open{opacity:1;visibility:visible;transform:none}
 .wp-tdrawer-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding-bottom:.75rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
 .wp-tdrawer-close{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;padding:.32rem .65rem;border:1px solid var(--line);color:var(--char)}
@@ -662,3 +665,15 @@ section[id]{scroll-margin-top:150px}
 @keyframes wpShimmer{to{background-position:-200% 0}}
 
 
+
+/* Christmas edit (home page, seasonal) */
+.sec.xmas{background:var(--burg);color:var(--ivory)}
+.xmas .kicker{color:var(--beige)}
+.xmas .sub-lede{color:rgba(248,243,234,.75)}
+.xmas .link:hover{color:var(--beige)}
+.xmas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:1.6rem}
+.xmas-card{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.xmas-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-bottom:.4rem}
+.xmas-card .eyebrow{color:var(--beige)}
+.xmas-card>p:not(.eyebrow){color:rgba(248,243,234,.75);font-size:.92rem;flex:1}
+@media(max-width:900px){.xmas-grid{grid-template-columns:1fr 1fr;gap:14px}}

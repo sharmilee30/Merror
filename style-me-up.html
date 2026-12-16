@@ -7,7 +7,7 @@
 <meta name="description" content="UnderTone Decode — five undertone questions, a virtual fabric try-on and a personalised colour & makeup reveal, plus an AI stylist for outfit ideas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/merror.css?v=2">
+<link rel="stylesheet" href="assets/css/merror.css?v=4">
 <script src="assets/js/analytics.js?v=2"></script>
 </head>
 <body>
@@ -41,6 +41,16 @@
       <p class="lede">Upload a piece you own or an outfit, and get ideas for styling it.</p>
       <p class="notice mt2" style="margin-top:2rem">When you press send, your photo and message go to Google's Gemini AI to create the answer. Google may use them to improve its products. MERROR does not save them. Please avoid photos showing faces or personal details.</p>
       <label class="drop mt2" id="st-drop" style="margin-top:2rem"><input type="file" id="st-file" accept="image/*" class="sr"><strong>Drop a photo here</strong><span class="small">or click to upload</span></label>
+      <button type="button" class="btn mt2" id="st-cam-open">Take a photo</button>
+      <div id="st-cam" class="mt2" hidden>
+        <video id="st-video" autoplay playsinline muted style="width:100%;max-height:70vh;background:#000"></video>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem">
+          <button type="button" class="btn solid" id="st-cam-snap">Capture</button>
+          <button type="button" class="btn" id="st-cam-flip">Switch camera</button>
+          <button type="button" class="btn" id="st-cam-close">Cancel</button>
+        </div>
+      </div>
+      <p class="small mt2" id="st-cam-msg" role="status"></p>
     </div>
     <div class="chatbox rv" aria-live="polite">
       <div class="chat-top"><b>Merror Stylist</b><span class="demo-badge">AI</span></div>
@@ -58,10 +68,10 @@
 <div id="nlmount"></div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/components.js?v=2"></script>
+<script src="assets/js/data.js?v=7"></script>
+<script src="assets/js/components.js?v=4"></script>
 <script src="assets/js/colour-analysis.js?v=3"></script>
-<script src="assets/js/stylist.js?v=3"></script>
+<script src="assets/js/stylist.js?v=4"></script>
 <script>
 M.ready(()=>{
   M.chrome('style-me-up.html');

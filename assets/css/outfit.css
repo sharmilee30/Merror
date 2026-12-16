@@ -1,0 +1,77 @@
+/* Outfit O'Clock sections. Uses the colours and fonts from merror.css. */
+#finder,#capsule,#palette-match,#aesthetic{scroll-margin-top:130px}
+.ooc-step{margin-top:2.6rem}
+.ooc-step>.eyebrow{display:block;margin-bottom:1rem}
+.ooc-occs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.ooc-occ{text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:transform .35s var(--ease),box-shadow .35s}
+.ooc-occ:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(28,26,25,.12)}
+.ooc-occ.on{outline:2px solid var(--cherry);outline-offset:2px}
+.ooc-occ>span{display:block;padding:.8rem}
+.ooc-occ b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.ooc-occ small{display:block;color:var(--muted);font-size:.75rem;line-height:1.35}
+.ooc-budgets{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ooc-budget{border:1px solid var(--line);border-radius:999px;padding:1rem;transition:.3s}
+.ooc-budget:hover{border-color:var(--char)}
+.ooc-budget.on{background:var(--char);border-color:var(--char);color:var(--ivory)}
+.ooc-prefs{margin-top:2.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0}
+.ooc-prefs summary{cursor:pointer}
+.ooc-prefs .chips{margin:.6rem 0 1.2rem}
+#f-go:disabled{opacity:.4;cursor:not-allowed}
+.ooc-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.ooc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:1.6rem;align-items:start}
+.ooc-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ooc-match{position:absolute;top:12px;left:12px;z-index:2;background:var(--burg);color:var(--ivory);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
+.ooc-body{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.ooc-items li{display:grid;grid-template-columns:44px 1fr auto;gap:.8rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--line)}
+.ooc-items small{display:block;color:var(--muted)}
+.ooc-items b{font-weight:400}
+.ooc-styled{display:inline-block;margin-left:.4rem;font-style:normal;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 .45rem;vertical-align:middle;white-space:nowrap}
+.ooc-ico{width:44px;height:44px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ooc-total{display:flex;justify-content:space-between;border-top:1px solid var(--char);padding-top:.7rem}
+.ooc-total b{font-family:var(--serif);font-size:1.5rem}
+.ooc-status,.ooc-why{color:#4c6b3c}
+.ooc-table{overflow-x:auto;margin-top:1rem}
+.ooc-table table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
+.ooc-table th,.ooc-table td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left;font-weight:300}
+.ooc-table th{font-weight:500}
+#f-saved{margin-top:2.4rem}
+#f-saved li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+
+.ooc-capsule{display:grid;grid-template-columns:2fr 1fr;gap:2.4rem;margin-top:1.6rem;align-items:start}
+#c-items{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ooc-piece{margin-top:.7rem}
+.ooc-piece button{width:100%;display:grid;grid-template-columns:28px 1fr;column-gap:.7rem;align-items:center;text-align:left;border:1px dashed var(--line);border-radius:12px;padding:.7rem;opacity:.65}
+.ooc-piece button.on{border-style:solid;border-color:var(--char);background:#fff;opacity:1}
+.ooc-piece i{grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+.ooc-piece em{font-style:normal;font-size:.72rem;color:var(--muted)}
+.ooc-piece .link{margin-top:.4rem}
+#c-out{background:#fff;border-radius:18px;padding:1.8rem;text-align:center;border:1px solid var(--line)}
+.ooc-big{font-family:var(--serif);font-size:5rem;line-height:1.15;font-variant-numeric:lining-nums;margin-bottom:.3rem;color:var(--cherry)}
+.ooc-combo{margin:1.4rem 0}
+.ooc-combo div{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--line);text-align:left}
+.ooc-combo i{width:32px;height:32px;border-radius:8px;border:1px solid var(--line)}
+
+.ooc-colours{display:flex;flex-wrap:wrap;gap:14px;margin:1.6rem 0 2rem}
+.ooc-colour{display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.75rem;width:74px}
+.ooc-colour i{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);transition:transform .25s}
+.ooc-colour:hover i{transform:scale(1.08)}
+.ooc-colour.on i{outline:2px solid var(--cherry);outline-offset:4px}
+.ooc-pals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:1rem}
+.ooc-pal{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+.ooc-strip{display:flex;width:100%;height:90px;border-radius:12px;overflow:hidden}
+.ooc-strip i{flex:1}
+.ooc-sw{display:inline-flex;align-items:center;gap:.4rem;margin:.2rem .8rem .2rem 0;font-size:.85rem}
+.ooc-sw i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+
+#q-box{max-width:760px;margin:1.6rem auto 0;background:#fff;color:var(--char);border:1px solid var(--line);border-radius:22px;padding:clamp(1.4rem,4vw,3rem)}
+#q-box .lede{color:var(--muted)}
+.ooc-bar{height:3px;background:var(--cream);margin-top:.6rem}
+.ooc-bar i{display:block;height:100%;background:var(--cherry)}
+.ooc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ooc-opts button{border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:left;transition:.25s}
+.ooc-opts button:hover{border-color:var(--char);background:var(--cream)}
+.ooc-keys{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.8rem}
+
+@media(max-width:1100px){.ooc-occs{grid-template-columns:repeat(3,1fr)}.ooc-capsule{grid-template-columns:1fr}}
+@media(max-width:860px){.ooc-cards,.ooc-pals{grid-template-columns:1fr}.ooc-budgets{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ooc-occs{grid-template-columns:1fr 1fr}#c-items,.ooc-opts{grid-template-columns:1fr}}

@@ -36,6 +36,34 @@ M.ready(()=>{
   ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
   drop.addEventListener('drop',e=>setImg(e.dataTransfer.files[0]));
 
+  /* Camera: the live picture stays on the device; only a captured photo is sent, and only on "send". */
+  let stream=null, facing='environment', opening=0;
+  const video=$('st-video'), camMsg=$('st-cam-msg');
+  const stopCam=()=>{opening++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null};
+  const closeCam=()=>{stopCam();$('st-cam').hidden=true;$('st-cam-open').hidden=false};
+  const openCam=async()=>{
+    stopCam(); const mine=opening; camMsg.textContent='';
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+      if(mine!==opening){s.getTracks().forEach(t=>t.stop());return} // cancelled while waiting for permission
+      stream=s; video.srcObject=s; $('st-cam').hidden=false; $('st-cam-open').hidden=true;
+    }catch(e){
+      closeCam();
+      camMsg.textContent=e&&e.name==='NotAllowedError'?'Camera access was blocked. Allow it in your browser, or upload a photo instead.':'No camera is available. Please upload a photo instead.';
+    }
+  };
+  $('st-cam-open').onclick=openCam;
+  $('st-cam-close').onclick=closeCam;
+  $('st-cam-flip').onclick=()=>{facing=facing==='user'?'environment':'user';openCam()};
+  $('st-cam-snap').onclick=()=>{
+    if(!video.videoWidth)return;
+    const k=Math.min(1,1024/Math.max(video.videoWidth,video.videoHeight)), c=document.createElement('canvas');
+    c.width=Math.round(video.videoWidth*k); c.height=Math.round(video.videoHeight*k);
+    c.getContext('2d').drawImage(video,0,0,c.width,c.height);
+    img=c.toDataURL('image/jpeg',.82); closeCam(); preview();
+  };
+  addEventListener('pagehide',closeCam);
+
   const answer=j=>{
     const looks=(j.looks||[]).map(l=>`<li><b style="font-weight:500">${M.esc(l.title||'')}</b><br><span class="small">${M.esc(l.desc||'')}</span></li>`).join('');
     const acc=Object.entries(j.accessories||{}).map(([k,v])=>`<dt>${M.esc(k)}</dt><dd>${M.esc(String(v))}</dd>`).join('');
